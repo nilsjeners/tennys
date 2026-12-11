@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useMutation, useQuery } from 'convex/react';
 import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
 
@@ -71,12 +72,23 @@ export default function Einstellungen() {
     router.replace('/(auth)/welcome');
   };
 
-  // GDPR deletion: double-opt-in modal → anonymize profile + drop app user.
+  // GDPR deletion: double-opt-in modal → anonymize profile, delete app user and
+  // login identity. With a linked Apple ID on iOS, Apple asks once more so the
+  // backend gets a fresh code to revoke the Apple token (Guideline 5.1.1(v)).
   const onDeleteConfirmed = async () => {
     setDeleting(true);
     try {
-      await deleteAccount({});
-      await authClient.signOut();
+      let appleAuthorizationCode: string | undefined;
+      if (Platform.OS === 'ios') {
+        const { data: accounts } = await authClient.listAccounts();
+        if (accounts?.some((a) => a.providerId === 'apple')) {
+          const cred = await AppleAuthentication.signInAsync();
+          appleAuthorizationCode = cred.authorizationCode ?? undefined;
+        }
+      }
+      await deleteAccount({ appleAuthorizationCode });
+      // sessions are already gone server-side; this only clears the local copy
+      await authClient.signOut().catch(() => {});
       router.replace('/(auth)/welcome');
     } catch {
       setDeleting(false);

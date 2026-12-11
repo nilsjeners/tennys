@@ -9,6 +9,9 @@ import authConfig from "./auth.config";
 
 export const authComponent = createClient<DataModel>(components.betterAuth);
 
+// iOS bundle id: audience of native Sign in with Apple ID tokens.
+export const IOS_BUNDLE_ID = "app.jeners.Tennys";
+
 export const createAuth = (ctx: GenericCtx<DataModel>) => {
   return betterAuth({
     socialProviders: {
@@ -19,6 +22,9 @@ export const createAuth = (ctx: GenericCtx<DataModel>) => {
       apple: {
         clientId: process.env.APPLE_CLIENT_ID!,
         clientSecret: process.env.APPLE_CLIENT_SECRET!,
+        // Native sign-in (expo-apple-authentication) sends an ID token whose
+        // audience is the bundle id, not the Services ID used on web.
+        appBundleIdentifier: IOS_BUNDLE_ID,
       },
     },
     // The deployment's .site URL (Convex injects this at runtime). Without it

@@ -1,6 +1,7 @@
 import { v } from "convex/values";
-import { authComponent } from "./auth";
-import { mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
+import { authComponent, IOS_BUNDLE_ID } from "./auth";
+import { internalAction, mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
+import { components, internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { avatarUrl } from "./lib/avatar";
 
@@ -163,11 +164,13 @@ export const updateProfile = mutation({
 // city), flag it as deleted so it disappears from all lists/searches/setups,
 // detach it from the user, drop pending friend requests + notifications, and
 // delete the app user row. Match history stays intact and renders as
-// "Gelöschter Spieler". (The Better-Auth login identity is not touched here;
-// re-registering creates a fresh app user + profile.)
+// "Gelöschter Spieler". The Better Auth identity (user, sessions, accounts) is
+// deleted too, and Sign in with Apple tokens are revoked (Guideline 5.1.1(v)).
+// appleAuthorizationCode: fresh code from a native Apple re-auth on iOS, needed
+// because the native ID-token sign-in leaves no Apple token to revoke.
 export const deleteAccount = mutation({
-  args: {},
-  handler: async (ctx) => {
+  args: { appleAuthorizationCode: v.optional(v.string()) },
+  handler: async (ctx, args) => {
     const me = await currentProfile(ctx);
     if (!me) throw new Error("Nicht angemeldet.");
 
@@ -192,7 +195,84 @@ export const deleteAccount = mutation({
       await ctx.db.delete(n._id);
     }
 
+    for (const t of await ctx.db.query("pushTokens").withIndex("by_user", (q) => q.eq("userId", me.user._id)).collect()) {
+      await ctx.db.delete(t._id);
+    }
+    for (const b of await ctx.db.query("blocks").withIndex("by_blocker", (q) => q.eq("blockerUserId", me.user._id)).collect()) {
+      await ctx.db.delete(b._id);
+    }
+
+    // Better Auth identity. Read Apple tokens before the account rows go.
+    const authId = me.user.authId;
+    const page = { numItems: 100, cursor: null };
+    const accounts = await ctx.runQuery(components.betterAuth.adapter.findMany, {
+      model: "account",
+      where: [{ field: "userId", value: authId }],
+      paginationOpts: page,
+    });
+    const apple = (accounts.page as { providerId: string; refreshToken?: string | null; accessToken?: string | null }[]).find(
+      (a) => a.providerId === "apple"
+    );
+    const webToken = apple?.refreshToken ?? apple?.accessToken ?? undefined;
+    if (webToken || args.appleAuthorizationCode) {
+      await ctx.scheduler.runAfter(0, internal.users.revokeApple, {
+        token: webToken,
+        tokenType: apple?.refreshToken ? "refresh_token" : "access_token",
+        code: args.appleAuthorizationCode,
+      });
+    }
+    await ctx.runMutation(components.betterAuth.adapter.deleteMany, { input: { model: "session", where: [{ field: "userId", value: authId }] }, paginationOpts: page });
+    await ctx.runMutation(components.betterAuth.adapter.deleteMany, { input: { model: "account", where: [{ field: "userId", value: authId }] }, paginationOpts: page });
+    await ctx.runMutation(components.betterAuth.adapter.deleteMany, { input: { model: "user", where: [{ field: "_id", value: authId }] }, paginationOpts: page });
+
     await ctx.db.delete(me.user._id);
     return { deleted: true };
+  },
+});
+
+// Revoke Sign in with Apple tokens on account deletion (Guideline 5.1.1(v)).
+// token: from the web OAuth flow, issued to the Services ID (APPLE_CLIENT_ID).
+// code: from a native re-auth, issued to the iOS bundle id. Exchanging it needs
+// a client secret whose `sub` is the bundle id (APPLE_APP_CLIENT_SECRET, made
+// with apple-client-secret.mjs like APPLE_CLIENT_SECRET).
+export const revokeApple = internalAction({
+  args: {
+    token: v.optional(v.string()),
+    tokenType: v.union(v.literal("refresh_token"), v.literal("access_token")),
+    code: v.optional(v.string()),
+  },
+  handler: async (_ctx, args) => {
+    const post = (path: "token" | "revoke", body: Record<string, string>) =>
+      fetch(`https://appleid.apple.com/auth/${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(body),
+      });
+
+    if (args.token) {
+      const res = await post("revoke", {
+        client_id: process.env.APPLE_CLIENT_ID!,
+        client_secret: process.env.APPLE_CLIENT_SECRET!,
+        token: args.token,
+        token_type_hint: args.tokenType,
+      });
+      if (!res.ok) console.error("Apple revoke (web token) failed", res.status, await res.text());
+    }
+
+    if (args.code) {
+      const secret = process.env.APPLE_APP_CLIENT_SECRET;
+      if (!secret) {
+        console.error("APPLE_APP_CLIENT_SECRET not set: Apple token from native sign-in not revoked");
+        return;
+      }
+      const res = await post("token", { client_id: IOS_BUNDLE_ID, client_secret: secret, code: args.code, grant_type: "authorization_code" });
+      const json = (await res.json()) as { refresh_token?: string; error?: string };
+      if (!json.refresh_token) {
+        console.error("Apple code exchange failed", res.status, json.error);
+        return;
+      }
+      const rev = await post("revoke", { client_id: IOS_BUNDLE_ID, client_secret: secret, token: json.refresh_token, token_type_hint: "refresh_token" });
+      if (!rev.ok) console.error("Apple revoke (native token) failed", rev.status, await rev.text());
+    }
   },
 });
