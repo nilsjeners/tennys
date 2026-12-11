@@ -27,6 +27,22 @@ export function interpolate(template: string, vars?: Record<string, string | num
 const de = {
   // ── common ────────────────────────────────────────────────────────────────
   "common.cancel": "Abbrechen",
+  "moderation.report": "Melden",
+  "moderation.reportTitle": "Warum meldest du das?",
+  "moderation.reason.spam": "Spam",
+  "moderation.reason.abuse": "Beleidigung oder Belästigung",
+  "moderation.reason.inappropriate": "Unangemessener Inhalt",
+  "moderation.reported": "Danke! Wir prüfen die Meldung innerhalb von 24 Stunden.",
+  "moderation.reportFailed": "Meldung konnte nicht gesendet werden.",
+  "moderation.block": "{name} blockieren",
+  "moderation.blockTitle": "{name} blockieren?",
+  "moderation.blockBody": "Ihr seid dann keine Freunde mehr, könnt euch keine Anfragen schicken und seht keine Kommentare und Benachrichtigungen mehr voneinander. Gemeinsame Matches bleiben bestehen.",
+  "moderation.blockConfirm": "Blockieren",
+  "moderation.blocked": "{name} ist blockiert.",
+  "moderation.blockFailed": "Blockieren fehlgeschlagen.",
+  "moderation.unblock": "Blockierung aufheben",
+  "moderation.unblocked": "Blockierung aufgehoben.",
+  "moderation.commentTitle": "Kommentar von {name}",
   "common.save": "Speichern",
   "common.ok": "OK",
   "common.you": "Du",
@@ -319,14 +335,14 @@ const de = {
   "update.body": "Diese Version von Tennys wird nicht mehr unterstützt. Bitte aktualisiere die App im App Store bzw. bei Google Play.",
 
   // ── legal: terms ──────────────────────────────────────────────────────────
-  "legal.updated": "Stand: 29. Oktober 2026",
+  "legal.updated": "Stand: 11. Dezember 2026",
   "legal.terms.title": "Nutzungsbedingungen",
   "legal.terms.scope.title": "Geltungsbereich",
   "legal.terms.scope.body":
     'Diese Nutzungsbedingungen regeln die Nutzung der App tennys ("tennys", "wir", "uns") durch registrierte und nicht registrierte Nutzer:innen. tennys wird betrieben von der Jeners Consulting GmbH. Mit der Erstellung eines Kontos oder der Nutzung der App erklärst du dich mit diesen Bedingungen einverstanden.',
   "legal.terms.usage.title": "Nutzung der App",
   "legal.terms.usage.body":
-    "tennys dient der Erfassung und Verwaltung von Tennisspielen, dem Aufbau eines Spieler:innen-Netzwerks sowie der Darstellung von Ranglisten und Spielstatistiken. Du verpflichtest dich, die App nur für diese Zwecke und im Einklang mit geltendem Recht zu nutzen. Eingegebene Spielergebnisse und Profildaten müssen wahrheitsgemäß sein. Missbrauch, insbesondere die Erstellung falscher Profile oder manipulierte Spielergebnisse, kann zur Sperrung des Kontos führen.",
+    "tennys dient der Erfassung und Verwaltung von Tennisspielen, dem Aufbau eines Spieler:innen-Netzwerks sowie der Darstellung von Ranglisten und Spielstatistiken. Du verpflichtest dich, die App nur für diese Zwecke und im Einklang mit geltendem Recht zu nutzen. Eingegebene Spielergebnisse und Profildaten müssen wahrheitsgemäß sein. Missbrauch, insbesondere die Erstellung falscher Profile oder manipulierte Spielergebnisse, kann zur Sperrung des Kontos führen. Für anstößige, beleidigende, belästigende oder diskriminierende Inhalte und für missbräuchliches Verhalten gegenüber anderen Nutzer:innen gilt null Toleranz: Solche Inhalte werden entfernt, verantwortliche Konten können ohne Vorwarnung gesperrt werden. Du kannst Inhalte und Profile in der App melden und andere Nutzer:innen blockieren; wir prüfen jede Meldung innerhalb von 24 Stunden.",
   "legal.terms.liability.title": "Haftung",
   "legal.terms.liability.body":
     'Die App wird "wie besehen" bereitgestellt. Jeners Consulting GmbH übernimmt keine Gewähr für die ununterbrochene Verfügbarkeit der App, die Richtigkeit berechneter Ranglisten und Bewertungen oder für Inhalte, die von Nutzer:innen eingestellt werden. Eine Haftung für mittelbare Schäden oder entgangenen Gewinn ist, soweit gesetzlich zulässig, ausgeschlossen.',
@@ -367,6 +383,22 @@ export type TranslationKey = keyof typeof de;
 const en: Record<TranslationKey, string> = {
   // ── common ────────────────────────────────────────────────────────────────
   "common.cancel": "Cancel",
+  "moderation.report": "Report",
+  "moderation.reportTitle": "Why are you reporting this?",
+  "moderation.reason.spam": "Spam",
+  "moderation.reason.abuse": "Harassment or abuse",
+  "moderation.reason.inappropriate": "Inappropriate content",
+  "moderation.reported": "Thanks! We review every report within 24 hours.",
+  "moderation.reportFailed": "Couldn't send the report.",
+  "moderation.block": "Block {name}",
+  "moderation.blockTitle": "Block {name}?",
+  "moderation.blockBody": "You will no longer be friends, can't send each other requests, and won't see each other's comments or notifications. Shared matches stay as they are.",
+  "moderation.blockConfirm": "Block",
+  "moderation.blocked": "{name} is blocked.",
+  "moderation.blockFailed": "Couldn't block.",
+  "moderation.unblock": "Unblock",
+  "moderation.unblocked": "Unblocked.",
+  "moderation.commentTitle": "Comment by {name}",
   "common.save": "Save",
   "common.ok": "OK",
   "common.you": "You",
@@ -660,14 +692,14 @@ const en: Record<TranslationKey, string> = {
   // ── legal: terms ──────────────────────────────────────────────────────────
   // NOTE: English legal copy is a translation of the binding German original
   // and has not been reviewed by counsel. Have a lawyer review before shipping.
-  "legal.updated": "Last updated: 29 October 2026",
+  "legal.updated": "Last updated: 11 December 2026",
   "legal.terms.title": "Terms of Use",
   "legal.terms.scope.title": "Scope",
   "legal.terms.scope.body":
     'These Terms of Use govern the use of the tennys app ("tennys", "we", "us") by registered and unregistered users. tennys is operated by Jeners Consulting GmbH. By creating an account or using the app you agree to these terms.',
   "legal.terms.usage.title": "Using the app",
   "legal.terms.usage.body":
-    "tennys is for recording and managing tennis matches, building a network of players, and displaying rankings and match statistics. You agree to use the app only for these purposes and in accordance with applicable law. Match results and profile data you enter must be truthful. Misuse — in particular creating false profiles or manipulating match results — may lead to suspension of your account.",
+    "tennys is for recording and managing tennis matches, building a network of players, and displaying rankings and match statistics. You agree to use the app only for these purposes and in accordance with applicable law. Match results and profile data you enter must be truthful. Misuse — in particular creating false profiles or manipulating match results — may lead to suspension of your account. There is zero tolerance for objectionable, offensive, harassing or discriminatory content and for abusive behaviour towards other users: such content is removed and responsible accounts may be suspended without notice. You can report content and profiles in the app and block other users; we review every report within 24 hours.",
   "legal.terms.liability.title": "Liability",
   "legal.terms.liability.body":
     'The app is provided "as is". Jeners Consulting GmbH gives no warranty for uninterrupted availability of the app, for the accuracy of calculated rankings and ratings, or for content submitted by users. Liability for indirect damages or lost profit is excluded to the extent permitted by law.',

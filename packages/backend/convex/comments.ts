@@ -4,6 +4,7 @@ import type { Id } from "./_generated/dataModel";
 import { currentProfile } from "./users";
 import { pushNotification } from "./notifications";
 import { avatarUrl } from "./lib/avatar";
+import { hiddenProfileIds } from "./moderation";
 
 // Notify every match participant (profile owners) except the actor.
 export async function notifyParticipants(
@@ -33,16 +34,18 @@ export const list = query({
   args: { matchId: v.id("matches") },
   handler: async (ctx, args) => {
     const me = await currentProfile(ctx);
+    const hidden = await hiddenProfileIds(ctx, me);
     const rows = (await ctx.db.query("comments").withIndex("by_match", (q) => q.eq("matchId", args.matchId)).collect()).sort(
       (a, b) => a._creationTime - b._creationTime
     );
-    return Promise.all(
+    const out = await Promise.all(
       rows.map(async (c) => {
         // author's tennis profile (for name + avatar)
         const profile = await ctx.db
           .query("playerProfiles")
           .withIndex("by_owner", (q) => q.eq("ownerUserId", c.authorUserId))
           .unique();
+        if (profile && hidden.has(profile._id)) return null; // blocked either way
         const name = profile?.displayName ?? "Spieler";
         return {
           id: c._id,
@@ -55,6 +58,7 @@ export const list = query({
         };
       })
     );
+    return out.filter((c) => c !== null);
   },
 });
 

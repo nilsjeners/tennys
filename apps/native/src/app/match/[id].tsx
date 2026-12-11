@@ -8,6 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { api } from '@repo/backend/convex/_generated/api';
 import type { Id } from '@repo/backend/convex/_generated/dataModel';
+import { ModerationSheet, type ModerationTarget } from '@/components/ModerationSheet';
 import { Avatar, AvatarStack } from '@/components/ui/Avatar';
 import { Header } from '@/components/ui/Header';
 import { NotificationBell } from '@/components/ui/NotificationBell';
@@ -44,6 +45,7 @@ export default function MatchDetail() {
   const [draft, setDraft] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [moderate, setModerate] = useState<ModerationTarget | null>(null);
 
   if (!detail) {
     return (
@@ -205,6 +207,14 @@ export default function MatchDetail() {
                       <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.ink }}>{c.name}</Text>
                       <Text style={{ fontFamily: fonts.sans, fontSize: 13, color: '#3F3D38', marginTop: 2, lineHeight: 18 }}>{c.text}</Text>
                     </View>
+                    {!c.isMe ? (
+                      <Pressable
+                        onPress={() => setModerate({ name: c.name, profileId: c.profileId, commentId: c.id })}
+                        hitSlop={10}
+                        accessibilityLabel={t('moderation.report')}>
+                        <Feather name="more-horizontal" size={16} color={colors.inkMuted} />
+                      </Pressable>
+                    ) : null}
                   </View>
                 );
               })
@@ -243,6 +253,8 @@ export default function MatchDetail() {
       </Animated.View>
 
       {/* double-opt-in confirmation, same convention as account deletion */}
+      <ModerationSheet target={moderate} step="menu" onClose={() => setModerate(null)} />
+
       <Modal visible={confirmDelete} transparent animationType="fade" onRequestClose={() => setConfirmDelete(false)}>
         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
           <View style={{ width: '100%', maxWidth: 360, backgroundColor: colors.white, borderRadius: radii.lg, padding: 22 }}>

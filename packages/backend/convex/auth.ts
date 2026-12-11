@@ -33,6 +33,9 @@ export const createAuth = (ctx: GenericCtx<DataModel>) => {
       "http://localhost:8081",
       "http://127.0.0.1:8081",
       "http://localhost:19006",
+      // apps/web admin login (email + password via crossDomainClient)
+      "http://localhost:3000",
+      "https://tennys.vercel.app",
     ],
     database: authComponent.adapter(ctx),
     emailAndPassword: {

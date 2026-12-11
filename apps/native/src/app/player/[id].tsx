@@ -6,6 +6,7 @@ import Animated, { SlideInRight } from 'react-native-reanimated';
 
 import { api } from '@repo/backend/convex/_generated/api';
 import type { Id } from '@repo/backend/convex/_generated/dataModel';
+import { ModerationSheet, type ModerationStep } from '@/components/ModerationSheet';
 import { Header } from '@/components/ui/Header';
 import { DisciplineToggle, type Discipline } from '@/components/ui/DisciplineToggle';
 import { AvatarMenuButton, ProfileHero, KpiRow } from '@/components/ui/ProfileHero';
@@ -34,6 +35,10 @@ export default function PlayerProfile() {
   const request = useMutation(api.friends.request);
   const accept = useMutation(api.friends.accept);
   const remove = useMutation(api.friends.remove);
+  const me = useQuery(api.users.me);
+  const isBlocked = useQuery(api.moderation.isBlocked, { profileId });
+  const unblock = useMutation(api.moderation.unblock);
+  const [moderation, setModeration] = useState<ModerationStep | null>(null);
   const c = avatarColors(id);
 
   const onFollow = async () => {
@@ -76,6 +81,21 @@ export default function PlayerProfile() {
     ]);
   };
 
+  const openModeration = (step: ModerationStep) => {
+    setMenuOpen(false);
+    setModeration(step);
+  };
+
+  const onUnblock = async () => {
+    setMenuOpen(false);
+    try {
+      await unblock({ profileId });
+      toast.show(t('moderation.unblocked'), 'success');
+    } catch {
+      toast.show(t('moderation.blockFailed'));
+    }
+  };
+
   const stats = [
     { value: String(p?.matches ?? 0), label: t('kpi.matches') },
     { value: String(p?.wins ?? 0), label: t('kpi.wins') },
@@ -105,7 +125,7 @@ export default function PlayerProfile() {
               <AvatarMenuButton name="more-horizontal" onPress={() => setMenuOpen((v) => !v)} />
               {menuOpen ? (
                 <View style={{ position: 'absolute', top: 40, right: 0, minWidth: 190, backgroundColor: colors.white, borderRadius: radii.md, paddingVertical: 4, ...cardShadow }}>
-                  {friendStatus?.status === 'friends' ? (
+                  {isBlocked ? null : friendStatus?.status === 'friends' ? (
                     <MenuRow label={t('friends.unfollow')} onPress={onUnfollow} />
                   ) : friendStatus?.status === 'pending_in' ? (
                     <MenuRow label={t('friends.accept')} onPress={onAccept} />
@@ -113,6 +133,16 @@ export default function PlayerProfile() {
                     <MenuRow label={t('friends.statusRequested')} />
                   ) : (
                     <MenuRow label={t('friends.follow')} onPress={onFollow} />
+                  )}
+                  {me?.profile?._id === profileId ? null : (
+                    <>
+                      <MenuRow label={t('moderation.report')} onPress={() => openModeration('reason')} />
+                      {isBlocked ? (
+                        <MenuRow label={t('moderation.unblock')} onPress={onUnblock} />
+                      ) : (
+                        <MenuRow label={t('moderation.block', { name: p?.name ?? '' })} onPress={() => openModeration('block')} />
+                      )}
+                    </>
                   )}
                 </View>
               ) : null}
@@ -143,6 +173,12 @@ export default function PlayerProfile() {
         </View>
       </ScrollView>
       </Animated.View>
+
+      <ModerationSheet
+        target={moderation ? { name: p?.name ?? '', profileId } : null}
+        step={moderation ?? 'reason'}
+        onClose={() => setModeration(null)}
+      />
 
       <TabBar standalone />
     </View>

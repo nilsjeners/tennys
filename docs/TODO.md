@@ -8,6 +8,8 @@ Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 - [ ] Doppel-Debüt: Neue Spieler starten fix mit 1000, ohne Kalibrierung wie im Einzel. Gewollt?
 
 ## Als Nächstes
+- [ ] Bug: „Folgen“ auf ein Profil mit Besitzer zeigt den Toast „Ihr seid jetzt Freunde!“, obwohl der Status „Angefragt“ ist (`player/[id].tsx` onFollow ignoriert `status` aus `friends.request`).
+- [ ] Blockierte Nutzer: Liste in den Einstellungen zum Aufheben (heute nur über das Profil).
 - [ ] Secrets (`KEYS/`, `apple-client-secret.mjs`) aus dem Repo-Ordner raus, z. B. nach `~/Secrets/tennys/`
 
 ## In Arbeit

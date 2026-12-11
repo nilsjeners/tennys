@@ -1,24 +1,30 @@
 "use client";
 
 import { useState } from "react";
+import { authClient } from "./auth-client";
 
-// ponytail: no auth backend yet — every submit is rejected. Wire to Better Auth
-// (admin role) when the admin panel lands.
+// Email + password only: social sign-in would redirect to the Convex site host,
+// not back to this admin page. Access is checked server-side (users.roles "admin").
 export function LoginForm() {
-  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        setError("Admin-Login ist noch nicht eingerichtet.");
+        setBusy(true);
+        setError(null);
+        const { error } = await authClient.signIn.email({ email: email.trim(), password });
+        if (error) setError("Anmeldung fehlgeschlagen. E-Mail oder Passwort falsch.");
+        setBusy(false);
       }}
     >
       <label className="field">
-        <span className="label">Name</span>
-        <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="username" required />
+        <span className="label">E-Mail</span>
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" required />
       </label>
       <label className="field">
         <span className="label">Passwort</span>
@@ -30,7 +36,7 @@ export function LoginForm() {
           required
         />
       </label>
-      <button className="btn" type="submit" disabled={!name.trim() || !password}>
+      <button className="btn" type="submit" disabled={busy || !email.trim() || !password}>
         Anmelden
       </button>
       {error && <p className="error" role="alert">{error}</p>}

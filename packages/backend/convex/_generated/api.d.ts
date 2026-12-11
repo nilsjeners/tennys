@@ -23,6 +23,7 @@ import type * as lib_rating from "../lib/rating.js";
 import type * as lib_tennis from "../lib/tennis.js";
 import type * as matches from "../matches.js";
 import type * as migrations from "../migrations.js";
+import type * as moderation from "../moderation.js";
 import type * as notifications from "../notifications.js";
 import type * as players from "../players.js";
 import type * as reactions from "../reactions.js";
@@ -53,6 +54,7 @@ declare const fullApi: ApiFromModules<{
   "lib/tennis": typeof lib_tennis;
   matches: typeof matches;
   migrations: typeof migrations;
+  moderation: typeof moderation;
   notifications: typeof notifications;
   players: typeof players;
   reactions: typeof reactions;

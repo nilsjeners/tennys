@@ -5,6 +5,7 @@ import { currentProfile } from "./users";
 import { pushNotification } from "./notifications";
 import { START_RATING } from "./lib/rating";
 import { avatarUrl } from "./lib/avatar";
+import { hiddenProfileIds } from "./moderation";
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/);
@@ -75,7 +76,8 @@ export const browse = query({
     const me = await currentProfile(ctx);
     if (!me) return [];
     const myId = me.profile._id;
-    const profiles = (await ctx.db.query("playerProfiles").collect()).filter((p) => !p.isDeleted && p._id !== myId);
+    const hidden = await hiddenProfileIds(ctx, me);
+    const profiles = (await ctx.db.query("playerProfiles").collect()).filter((p) => !p.isDeleted && p._id !== myId && !hidden.has(p._id));
     const out = [];
     for (const p of profiles) {
       const conn = await connectionBetween(ctx, myId, p._id);
@@ -116,6 +118,7 @@ export const request = mutation({
     if (myId === args.profileId) throw new Error("Das bist du selbst.");
     const target = await ctx.db.get(args.profileId);
     if (!target || target.isDeleted) throw new Error("Spieler nicht gefunden.");
+    if ((await hiddenProfileIds(ctx, me)).has(target._id)) throw new Error("Spieler nicht gefunden.");
 
     const existing = await connectionBetween(ctx, myId, args.profileId);
     if (existing) {
@@ -197,6 +200,7 @@ export const addDirect = mutation({
     if (myId === args.profileId) return;
     const target = await ctx.db.get(args.profileId);
     if (!target || target.isDeleted) throw new Error("Spieler nicht gefunden.");
+    if ((await hiddenProfileIds(ctx, me)).has(target._id)) throw new Error("Spieler nicht gefunden.");
     const existing = await connectionBetween(ctx, myId, args.profileId);
     if (existing) {
       if (existing.status !== "accepted") await ctx.db.patch(existing._id, { status: "accepted", respondedAt: Date.now() });
