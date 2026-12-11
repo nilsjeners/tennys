@@ -37,8 +37,6 @@ Lege Profile für deine Spieler:innen an und trag ihre Matches ein. Per QR-Code 
 
 FORTSCHRITT SICHTBAR MACHEN
 Deine Statistik zeigt Siege, Niederlagen und die Entwicklung deiner Wertung über die Saison.
-
-Tennys befindet sich in der privaten Beta.
 ```
 
 ## English (U.S.)
@@ -68,8 +66,6 @@ Create profiles for your players and log their matches. Players claim their prof
 
 SEE YOUR PROGRESS
 Your stats show wins, losses and how your rating develops over the season.
-
-Tennys is currently in private beta.
 ```
 
 ## App-Datenschutz (Fragebogen)
@@ -94,10 +90,10 @@ Erhobene Daten — alle **mit Identität verknüpft**, **nicht für Tracking**:
 
 ## Kontaktinformationen (App-Prüfung)
 
-Vor- und Nachname, Telefon, E-Mail der Ansprechperson für Apple.
+Vor- und Nachname, Telefon, E-Mail der Ansprechperson für Apple. Zusätzlich **Anmeldung erforderlich** aktivieren und einen Demo-Account (E-Mail + Passwort) mit ein paar Matches hinterlegen, damit die Prüfer alle Funktionen sehen.
 
 Hinweis für das Review (Notizen-Feld, Guideline 1.2):
 
 ```
 Reporting and blocking: tap "⋯" next to any comment on a match, or "⋯" on another player's profile, to report the content or block the user. Blocking hides the user's comments, notifications and friend requests in both directions. Reports reach our moderators by push notification and are handled within 24 hours. The Terms of Use (Profile → Settings → Terms of Use) contain a zero-tolerance policy for objectionable content.
-``` Zusätzlich **Anmeldung erforderlich** aktivieren und einen Demo-Account (E-Mail + Passwort) mit ein paar Matches hinterlegen, sonst lehnt Apple ab (Beta ist nur auf Einladung).
+```
