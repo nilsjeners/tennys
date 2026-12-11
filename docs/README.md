@@ -9,6 +9,7 @@ Nur Markdown, kein Code.
 | [`decisions/`](decisions/) | Entscheidungen (ADRs), eine Datei pro Entscheidung |
 | [`tennys-datenmodell-skizze.md`](tennys-datenmodell-skizze.md) | Datenmodell |
 | [`app-store-connect.md`](app-store-connect.md) | Texte für die App-Store-Einreichung |
+| [`launch-runbook.md`](launch-runbook.md) | Schritte mit deinen Konten: Prod-Deployment, Secrets, Resend, OAuth, Push |
 
 ## Neue Entscheidung anlegen
 

@@ -10,9 +10,9 @@ Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 ## Als Nächstes
 - [ ] Bug: „Folgen“ auf ein Profil mit Besitzer zeigt den Toast „Ihr seid jetzt Freunde!“, obwohl der Status „Angefragt“ ist (`player/[id].tsx` onFollow ignoriert `status` aus `friends.request`).
 - [ ] Blockierte Nutzer: Liste in den Einstellungen zum Aufheben (heute nur über das Profil).
-- [ ] Secrets (`KEYS/`, `apple-client-secret.mjs`) aus dem Repo-Ordner raus, z. B. nach `~/Secrets/tennys/`
 
 ## In Arbeit
 
 ## Erledigt
+- [x] Secrets (`KEYS/`, `apple-client-secret.mjs`) nach `~/Secrets/tennys/` verschoben (2026-12-11)
 - [x] Repo-Struktur dokumentiert, `docs/decisions/`, `docs/rating.md`, dieses TODO angelegt (2026-12-11)
