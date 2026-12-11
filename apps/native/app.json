@@ -29,7 +29,6 @@
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
-        "android.permission.RECORD_AUDIO",
         "android.permission.CAMERA"
       ],
       "package": "app.jeners.Tennys"
@@ -50,19 +49,27 @@
           }
         }
       ],
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       "expo-font",
       "expo-notifications",
       [
         "expo-image-picker",
         {
-          "photosPermission": "Tennys braucht Zugriff auf deine Fotos, um ein Profilbild zu setzen."
+          "photosPermission": "Tennys braucht Zugriff auf deine Fotos, um ein Profilbild zu setzen.",
+          "microphonePermission": false
         }
       ],
       [
         "expo-camera",
         {
-          "cameraPermission": "Tennys braucht Zugriff auf deine Kamera, um QR-Codes zu scannen."
+          "cameraPermission": "Tennys braucht Zugriff auf deine Kamera, um QR-Codes zu scannen.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
         }
       ],
       "expo-web-browser",
@@ -79,6 +86,10 @@
       "eas": {
         "projectId": "ff7b5453-0aa9-43c7-ba9b-43351d75b7b8"
       }
+    },
+    "locales": {
+      "de": "./locales/de.json",
+      "en": "./locales/en.json"
     }
   }
 }
