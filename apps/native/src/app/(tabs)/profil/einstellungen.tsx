@@ -6,6 +6,7 @@ import { Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native
 import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
+import * as WebBrowser from 'expo-web-browser';
 
 import { api } from '@repo/backend/convex/_generated/api';
 import { authClient } from '@/lib/auth-client';
@@ -19,6 +20,8 @@ import { colors, fonts, radii } from '@/theme/tokens';
 
 type Icon = React.ComponentProps<typeof Feather>['name'];
 
+const SUPPORT_URL = 'https://tennys.vercel.app/kontakt';
+
 export default function Einstellungen() {
   const router = useRouter();
   const toast = useToast();
@@ -30,6 +33,11 @@ export default function Einstellungen() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [languageSheet, setLanguageSheet] = useState(false);
+  // "Passwort ändern" only for accounts with an email/password login.
+  const [hasPassword, setHasPassword] = useState(false);
+  useEffect(() => {
+    authClient.listAccounts().then(({ data }) => setHasPassword(!!data?.some((a) => a.providerId === 'credential')), () => {});
+  }, []);
 
   // Reflect the real OS permission state, not an assumed default.
   // expo-notifications is dynamically imported: on web/SSR (Device.isDevice
@@ -119,8 +127,8 @@ export default function Einstellungen() {
         <GroupLabel>{t('settings.groupAccount')}</GroupLabel>
         <Group>
           <Row icon="user" label={t('settings.editProfile')} chevron onPress={() => router.push('/(tabs)/profil/edit')} />
-          <Row icon="mail" label={t('settings.email')} value={me?.email ?? '…'} />
-          <Row icon="lock" label={t('settings.changePassword')} chevron last />
+          <Row icon="mail" label={t('settings.email')} value={me?.email ?? '…'} last={!hasPassword} />
+          {hasPassword ? <Row icon="lock" label={t('settings.changePassword')} chevron onPress={() => router.push('/(tabs)/profil/passwort')} last /> : null}
         </Group>
 
         <GroupLabel>{t('settings.groupNotifications')}</GroupLabel>
@@ -137,7 +145,7 @@ export default function Einstellungen() {
         <Group>
           <Row icon="file-text" label={t('settings.terms')} chevron onPress={() => router.push('/legal/agb')} />
           <Row icon="shield" label={t('settings.privacy')} chevron onPress={() => router.push('/legal/datenschutz')} />
-          <Row icon="help-circle" label={t('settings.help')} chevron last />
+          <Row icon="help-circle" label={t('settings.help')} chevron onPress={() => WebBrowser.openBrowserAsync(SUPPORT_URL)} last />
         </Group>
 
         {/* danger zone (bottom, red) */}

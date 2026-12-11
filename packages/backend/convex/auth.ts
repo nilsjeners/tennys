@@ -6,6 +6,7 @@ import { components } from "./_generated/api";
 import { DataModel } from "./_generated/dataModel";
 import { query } from "./_generated/server";
 import authConfig from "./auth.config";
+import { sendEmail } from "./lib/email";
 
 export const authComponent = createClient<DataModel>(components.betterAuth);
 
@@ -47,6 +48,15 @@ export const createAuth = (ctx: GenericCtx<DataModel>) => {
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: false,
+      // Link target: Better Auth checks the token, then redirects to the
+      // app's redirectTo (tennys://reset-password?token=...).
+      sendResetPassword: async ({ user, url }) => {
+        await sendEmail(
+          user.email,
+          "Tennys: Passwort zurücksetzen / Reset your password",
+          `Hallo,\n\nüber diesen Link setzt du dein Tennys-Passwort zurück (1 Stunde gültig):\n${url}\n\nDu hast das nicht angefordert? Dann ignoriere diese E-Mail.\n\n---\n\nHi,\n\nuse this link to reset your Tennys password (valid for 1 hour):\n${url}\n\nDidn't ask for this? Just ignore this email.`
+        );
+      },
     },
     // We never verify emails (see above), so requiring local email
     // verification before linking a social account would block every user.
