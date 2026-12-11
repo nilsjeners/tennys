@@ -61,7 +61,7 @@ Zwei Gleichstarke (1000/1000), 6:0 6:0 → **1086 / 914**. Verlieren kann ein et
 **Neu gegen etabliert:** Der Neuling wird am Gegner kalibriert:
 
 ```
-Vorsprung  = (GamesNeu+1 − GamesEtabl+1) / (alle Games +2)     ∈ (−1, 1)
+Vorsprung  = (GamesNeu − GamesEtabl) / (alle Games + 2)        ∈ (−1, 1)
 f          = 10 % · tanh(2 · Vorsprung)                         ∈ (−10 %, +10 %)
 neu Neuling     = rEtabliert · (1 + f)
 neu Etablierter = rEtabliert · (1 − f)
@@ -78,7 +78,7 @@ neu Etablierter = rEtabliert · (1 − f)
 
 Warum so und nicht wie im ursprünglichen Spec: [Entscheidung 0004](decisions/0004-debuet-deckel.md).
 
-**Achtung, nicht nullsummig:** Beim Debüt bringt der Neuling neue Punkte ins System. In der letzten Zeile hatte nur der Gegner vorher Punkte (1500), danach existieren 3000. Das ist die einzige Stelle, an der die Gesamtsumme wächst.
+**Achtung, nicht nullsummig:** Beim Debüt bringt der Neuling neue Punkte ins System. In der letzten Zeile hatte nur der Gegner vorher Punkte (1500), danach existieren 3000. Punkte entstehen nur, wenn neue Spieler einsteigen (Debüt, neu gegen neu, Doppel-Neuling), und am Floor. Sonst ist jedes Match nullsummig (±1 durch Rundung).
 
 ## 3. Doppel
 
