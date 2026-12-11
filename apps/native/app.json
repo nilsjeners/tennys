@@ -18,7 +18,8 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
-      "appleTeamId": "A6HZA96Q8F"
+      "appleTeamId": "A6HZA96Q8F",
+      "usesAppleSignIn": true
     },
     "android": {
       "adaptiveIcon": {
@@ -75,7 +76,8 @@
       "expo-web-browser",
       "expo-localization",
       "expo-image",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-apple-authentication"
     ],
     "experiments": {
       "typedRoutes": true,

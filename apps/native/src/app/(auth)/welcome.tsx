@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as AppleAuthentication from 'expo-apple-authentication';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GoogleLogo } from '@/components/ui/GoogleLogo';
@@ -34,16 +35,33 @@ export default function Welcome() {
     }
   };
 
+  // iOS: native Apple sheet → ID token → Better Auth (audience = bundle id).
+  // Web/Android: browser OAuth via the Services ID.
   const signInWithApple = async () => {
     setBusy(true);
     try {
-      const { error } = await authClient.signIn.social({ provider: 'apple', callbackURL: '/' });
+      let error;
+      if (Platform.OS === 'ios') {
+        const cred = await AppleAuthentication.signInAsync({
+          requestedScopes: [AppleAuthentication.AppleAuthenticationScope.FULL_NAME, AppleAuthentication.AppleAuthenticationScope.EMAIL],
+        });
+        if (!cred.identityToken) throw new Error('Apple returned no identity token');
+        // Apple sends the name only on the very first sign-in, never in the token.
+        const name = cred.fullName?.givenName ? { firstName: cred.fullName.givenName, lastName: cred.fullName.familyName ?? undefined } : undefined;
+        ({ error } = await authClient.signIn.social({
+          provider: 'apple',
+          idToken: { token: cred.identityToken, user: name ? { name, email: cred.email ?? undefined } : undefined },
+        }));
+      } else {
+        ({ error } = await authClient.signIn.social({ provider: 'apple', callbackURL: '/' }));
+      }
       if (error) {
         toast.show(friendlyErrorMessage(error, t('auth.login.failed'), t));
         return;
       }
       router.replace('/');
     } catch (e) {
+      if ((e as { code?: string }).code === 'ERR_REQUEST_CANCELED') return; // user closed the Apple sheet
       toast.show(friendlyErrorMessage(e, t('auth.login.failed'), t));
     } finally {
       setBusy(false);
