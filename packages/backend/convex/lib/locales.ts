@@ -771,4 +771,5 @@ export const LOCALES: Record<LocaleCode, Record<string, string>> = { de, en };
 
 // Privacy policy section keys in display order (`legal.privacy.<key>.title` /
 // `.body`). Shared by the app screen and the website's /datenschutz page.
+export const TERMS_SECTIONS = ["scope", "usage", "liability", "changes", "contact"] as const;
 export const PRIVACY_SECTIONS = ["controller", "data", "purpose", "permissions", "recipients", "rights", "contact"] as const;
