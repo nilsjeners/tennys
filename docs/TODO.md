@@ -4,12 +4,39 @@ Text-Kanban. Karte = eine Zeile. Erledigtes nach unten verschieben, ab und zu l�
 Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 
 ## Offene Fragen
-- [ ] Kommentare: Entscheidung sagt „nur an Posts“, Schema hängt `comments` an `matchId`. Was gilt? → Entscheidung oder Code anpassen.
-- [ ] Doppel-Debüt: Neue Spieler starten fix mit 1000, ohne Kalibrierung wie im Einzel. Gewollt?
+
+## Launch (App Store)
+Schritte im Detail: [launch-runbook.md](launch-runbook.md), Texte: [app-store-connect.md](app-store-connect.md). Schätzung gesamt: ~2 Arbeitstage + 1–3 Tage Apple-Review.
+
+**A. Vorher entscheiden**
+- [x] Startwert: Einzel und Doppel mit 1000, ohne Kalibrierung ([0008](decisions/0008-startwert-1000-ohne-kalibrierung.md))
+- [x] Kommentare nur am Match, keine Posts zum Launch ([0009](decisions/0009-kommentare-am-match.md))
+- [x] Auth-Gate im Tab-Layout
+- [ ] Dev-Daten neu einspielen (`seed:run`), alte Ratings sind mit der neuen Formel ungültig. 10 min
+
+**B. Konten & Infrastruktur**
+- [ ] Convex Prod: Env-Variablen, Deploy Key in Vercel, Landing Page live (Runbook 1). 1 h
+- [ ] Resend: Domain + SPF/DKIM, Mail-Test (Runbook 4). 1 h + bis 24 h DNS
+- [ ] Apple Client Secrets für Prod erzeugen, Ablauf in Kalender (Runbook 3). 20 min
+- [ ] OAuth-Redirects Google/Apple auf Prod (Runbook 5). 45 min
+- [ ] App in App Store Connect anlegen, `ascAppId` in `eas.json`, EAS-Env (Runbook 2). 30 min
+- [ ] APNs-Key via `eas credentials` (Runbook 6). 30 min
+- [ ] Admin-Rolle in Prod (Runbook 7). 10 min
+
+**C. Build & Test**
+- [ ] `eas build --profile production` + `eas submit` → TestFlight. 30 min aktiv + ~1 h Wartezeit
+- [ ] Gerätetest: Login Apple/Google/E-Mail, Passwort-Reset, Match eintragen, Push, Melden/Blockieren, Konto löschen. 2–3 h + Puffer für Fixes
+
+**D. Store-Eintrag**
+- [ ] Demo-Account in Prod + `seed:run`. 20 min
+- [ ] Screenshots (Prod enthält nur Demo-Account). 1 h
+- [ ] Texte, Datenschutz- und Altersfragebogen, Review-Notiz, Kontakt, Preis/Länder. 1–2 h
+
+**E. Review**
+- [ ] Apple-Review. 1–3 Tage, pro Ablehnung +1–2 Tage
 
 ## Als Nächstes
 - [ ] Nach dem Launch: Profile für andere anlegen (Trainer) + QR-Übernahme, siehe [0007](decisions/0007-kein-profile-anlegen-zum-launch.md).
-- [ ] Web: abgemeldet lassen sich Tab-Routen wie `/profil` direkt öffnen (leere Daten, keine Weiterleitung zu `/welcome`). Auth-Gate im `(tabs)`-Layout prüfen.
 
 - [ ] Admin-Dashboard: „Aktive Nutzer“ zählt App-Öffnungen erst ab Einführung von `dailyActive` (12.12.2026), davor nur Nutzer mit Match/Kommentar/Reaktion. Das Öffnen aus dem Hintergrund zählt erst mit dem nächsten App-Build.
 - [ ] Admin-Dashboard liest pro Aufruf bis zu ein Jahr an Zeilen. Bei vielen Nutzern auf `@convex-dev/aggregate` umstellen.
@@ -17,6 +44,8 @@ Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 ## In Arbeit
 
 ## Erledigt
+- [x] Einzel-Debüt-Kalibrierung entfernt, „Einstieg“-Anzeige zurückgebaut, Store- und Datenschutztexte ohne „Beiträge“ (2026-12-12)
+- [x] Auth-Gate: abgemeldet leiten Tab-Routen auf `/welcome` um (2026-12-12)
 - [x] Debüt-Anzeige: Match-Detail zeigt beim ersten Einzel „Einstieg 1083“ statt Prozent (2026-12-12)
 - [x] Seed: Wertungen falsch (veraltetes Profil, Gegner mit Startwerten ≠ 1000, Matches nicht chronologisch) → Sieger verlor Punkte. Formel war korrekt (2026-12-12)
 - [x] Datenschutzerklärung: tägliche Nutzung, Statistik- und Moderationszweck ergänzt (2026-12-12)

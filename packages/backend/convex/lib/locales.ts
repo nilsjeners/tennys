@@ -304,7 +304,6 @@ const de = {
   // ── match detail ──────────────────────────────────────────────────────────
   "match.title": "Spiel",
   "match.stats": "Statistik",
-  "match.debut": "Einstieg",
   "match.strengthLast10": "Stärkeverlauf · letzte 30 Tage",
   "match.balanceNormalized": "Bilanz · auf 100 % normiert",
   "match.comments": "Kommentare",
@@ -380,7 +379,7 @@ const de = {
     "Verantwortlich für die Verarbeitung deiner personenbezogenen Daten im Sinne der DSGVO ist Jeners Consulting GmbH, Spitzwegstr. 10, 42579 Heiligenhaus. Bei Fragen zum Datenschutz erreichst du uns unter hallo@tennys.app.",
   "legal.privacy.data.title": "Erhobene Daten",
   "legal.privacy.data.body":
-    "Wir verarbeiten: Kontodaten (E-Mail-Adresse, Anmeldeart, bei Anmeldung mit Apple oder Google die von dort übermittelte Kennung), Profildaten (Anzeigename, Benutzername, Geschlecht, Spielhand, Spielstärke, Stadt, Profilbild, Verein), Spieldaten (Ergebnisse, Mit- und Gegenspieler:innen, Zeitpunkt, berechnete Wertungen), soziale Inhalte (Freundschaften, Beiträge, Kommentare, Reaktionen), Moderationsdaten (deine Meldungen und Blockierungen sowie Meldungen zu deinen Inhalten) sowie technische Daten (Push-Token deines Geräts, Spracheinstellung, Tage und Zeitpunkt deiner App-Nutzung). Wir nutzen keine Werbe- oder Analyse-Tracker und verkaufen keine Daten.",
+    "Wir verarbeiten: Kontodaten (E-Mail-Adresse, Anmeldeart, bei Anmeldung mit Apple oder Google die von dort übermittelte Kennung), Profildaten (Anzeigename, Benutzername, Geschlecht, Spielhand, Spielstärke, Stadt, Profilbild, Verein), Spieldaten (Ergebnisse, Mit- und Gegenspieler:innen, Zeitpunkt, berechnete Wertungen), soziale Inhalte (Freundschaften, Kommentare, Reaktionen), Moderationsdaten (deine Meldungen und Blockierungen sowie Meldungen zu deinen Inhalten) sowie technische Daten (Push-Token deines Geräts, Spracheinstellung, Tage und Zeitpunkt deiner App-Nutzung). Wir nutzen keine Werbe- oder Analyse-Tracker und verkaufen keine Daten.",
   "legal.privacy.purpose.title": "Zweck der Verarbeitung",
   "legal.privacy.purpose.body":
     "Deine Daten werden verarbeitet, um die App bereitzustellen und zu betreiben, dein Profil und deine Spielhistorie darzustellen, Ranglisten und Bewertungen zu berechnen, dich mit anderen Nutzer:innen zu vernetzen sowie um dich über relevante Aktivitäten (z. B. Freundschaftsanfragen, Kommentare) zu benachrichtigen. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO) sowie, soweit erforderlich, deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Außerdem bearbeiten wir Meldungen, um Missbrauch zu verhindern, und erstellen zusammengefasste Nutzungsstatistiken (z. B. Anzahl aktiver Nutzer:innen pro Tag), um die App zu verbessern. Rechtsgrundlage dafür ist unser berechtigtes Interesse an einem sicheren und funktionierenden Angebot (Art. 6 Abs. 1 lit. f DSGVO).",
@@ -679,7 +678,6 @@ const en: Record<TranslationKey, string> = {
   // ── match detail ──────────────────────────────────────────────────────────
   "match.title": "Match",
   "match.stats": "Stats",
-  "match.debut": "Entry",
   "match.strengthLast10": "Rating history · last 30 days",
   "match.balanceNormalized": "Record · normalised to 100 %",
   "match.comments": "Comments",
@@ -757,7 +755,7 @@ const en: Record<TranslationKey, string> = {
     "The controller for the processing of your personal data within the meaning of the GDPR is Jeners Consulting GmbH, Spitzwegstr. 10, 42579 Heiligenhaus, Germany. For privacy questions you can reach us at hallo@tennys.app.",
   "legal.privacy.data.title": "Data we collect",
   "legal.privacy.data.body":
-    "We process: account data (email address, sign-in method and, when signing in with Apple or Google, the identifier they provide), profile data (display name, username, gender, playing hand, skill level, city, profile picture, club), match data (results, partners and opponents, timestamps, calculated ratings), social content (friendships, posts, comments, reactions), moderation data (your reports and blocks, and reports about your content) and technical data (your device's push token, language setting, the days and time you used the app). We use no advertising or analytics trackers and do not sell data.",
+    "We process: account data (email address, sign-in method and, when signing in with Apple or Google, the identifier they provide), profile data (display name, username, gender, playing hand, skill level, city, profile picture, club), match data (results, partners and opponents, timestamps, calculated ratings), social content (friendships, comments, reactions), moderation data (your reports and blocks, and reports about your content) and technical data (your device's push token, language setting, the days and time you used the app). We use no advertising or analytics trackers and do not sell data.",
   "legal.privacy.purpose.title": "Purpose of processing",
   "legal.privacy.purpose.body":
     "Your data is processed to provide and operate the app, display your profile and match history, calculate rankings and ratings, connect you with other users, and notify you about relevant activity (e.g. friend requests, comments). The legal basis is performance of the user contract (Art. 6(1)(b) GDPR) and, where required, your consent (Art. 6(1)(a) GDPR). We also review reports to prevent abuse and compile aggregated usage statistics (e.g. number of active users per day) to improve the app, based on our legitimate interest in a safe, working service (Art. 6(1)(f) GDPR).",

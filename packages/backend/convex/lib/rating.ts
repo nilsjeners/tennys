@@ -10,24 +10,13 @@ export const START_RATING = 1000;
 export const RATING_FLOOR = 100;
 export const P_PERCENT = 0.1; // 10 % Pott-Beitrag
 
-// §4.2: Steilheit der Debüt-Kalibrierung. Bei 2 schöpft ein glatter
-// Doppel-6:0 ~9,4 % der möglichen 10 % aus und die realistischen Ergebnisse
-// (6:1 6:3 … 7:5 6:5) verteilen sich noch klar unterscheidbar darunter.
-const CALIBRATION_STEEPNESS = 2;
-
 const floor = (r: number) => Math.max(RATING_FLOOR, Math.round(r));
-
-// Anteil, um den das Rating des Etablierten für den Neuling nach oben (bzw. für
-// ihn selbst nach unten) korrigiert wird. tanh nähert sich ±P_PERCENT nur
-// asymptotisch, ein Kantersieg kann die 10 % also nie überschreiten.
-function calibrationFactor(gWinnerP: number, gLoserP: number): number {
-  const margin = (gWinnerP - gLoserP) / (gWinnerP + gLoserP); // ∈ (-1, 1)
-  return P_PERCENT * Math.tanh(CALIBRATION_STEEPNESS * margin);
-}
 
 export type SinglesResult = { ratingA: number; ratingB: number };
 
-// Einzel (1 vs 1). §3–4. isNewX = Spieler hat noch kein etabliertes Einzel-Rating.
+// Einzel (1 vs 1). §3–4. isNewX = Spieler hat noch kein Einzel-Match. Neue
+// Spieler zählen mit 1000 und rechnen normal im Pott mit, wie im Doppel
+// (Entscheidung 0008, ersetzt die Debüt-Kalibrierung aus 0004).
 export function calcSingles(
   rA: number,
   rB: number,
@@ -36,37 +25,16 @@ export function calcSingles(
   isNewA: boolean,
   isNewB: boolean
 ): SinglesResult {
+  const a = isNewA ? START_RATING : rA;
+  const b = isNewB ? START_RATING : rB;
   const gAp = gamesA + 1; // Laplace
   const gBp = gamesB + 1;
-
-  // §4.1 Neu vs. Neu → beide starten auf 1000 (Spiel selbst bewegt nichts).
-  if (isNewA && isNewB) {
-    return { ratingA: START_RATING, ratingB: START_RATING };
-  }
-
-  // §4.2 Neu vs. Etabliert → Kalibrierung am Rating des Etablierten, begrenzt
-  // auf ±10 % davon. Bewusste Abweichung vom ursprünglichen Spec (dort war der
-  // Etablierte Δ=0 und der Neuling bekam rB × Games-Verhältnis ohne Deckel —
-  // das ließ Debüt-Ratings ins Absurde laufen, z. B. 13000 nach einem 6:0 6:0).
-  // Der Etablierte bewegt sich jetzt spiegelbildlich mit, trägt also Risiko.
-  if (isNewA && !isNewB) {
-    const f = calibrationFactor(gAp, gBp);
-    return { ratingA: floor(rB * (1 + f)), ratingB: floor(rB * (1 - f)) };
-  }
-  if (!isNewA && isNewB) {
-    const f = calibrationFactor(gBp, gAp);
-    return { ratingA: floor(rA * (1 - f)), ratingB: floor(rA * (1 + f)) };
-  }
-
-  // §3 Etabliert vs. Etabliert → Pott-System.
-  const potA = rA * P_PERCENT;
-  const potB = rB * P_PERCENT;
+  const potA = a * P_PERCENT;
+  const potB = b * P_PERCENT;
   const total = potA + potB;
-  const payoutA = total * (gAp / (gAp + gBp));
-  const payoutB = total * (gBp / (gAp + gBp));
   return {
-    ratingA: floor(rA - potA + payoutA),
-    ratingB: floor(rB - potB + payoutB),
+    ratingA: floor(a - potA + total * (gAp / (gAp + gBp))),
+    ratingB: floor(b - potB + total * (gBp / (gAp + gBp))),
   };
 }
 

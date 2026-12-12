@@ -1,6 +1,6 @@
 # 0004 – Debüt im Einzel: Deckel bei ±10 %
 
-**Status:** gilt · ersetzt den ursprünglichen Spec (TPRS v2, §4.2)
+**Status:** ersetzt durch [0008](0008-startwert-1000-ohne-kalibrierung.md) · ersetzte den ursprünglichen Spec (TPRS v2, §4.2)
 
 ## Kontext
 Ursprünglich bekam ein neuer Spieler gegen einen etablierten `Rating des Gegners × Games-Verhältnis`, der Etablierte blieb unverändert. Ein 6:0 6:0 gegen einen 1000er ergab so 13000 Punkte.
