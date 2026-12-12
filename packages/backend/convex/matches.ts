@@ -272,14 +272,7 @@ export const detail = query({
       const before = snap?.strengthBefore ?? current;
       // PRD: rating change shown as a relative percentage pill (e.g. +1.9%)
       const pctDelta = before > 0 ? Math.round((delta / before) * 1000) / 10 : 0;
-      // Singles debut: the rating is calibrated against the opponent, not moved
-      // from 1000, so the client shows the entry rating instead of a change.
-      const first =
-        snap && discipline === "singles"
-          ? await ctx.db.query("strengthSnapshots").withIndex("by_player_discipline", (q) => q.eq("playerProfileId", pid).eq("discipline", "singles")).first()
-          : null;
-      const debutRating = first && first._id === snap!._id ? snap!.strengthAfter : null;
-      return { ...base, isMe: pid === myId, delta, before, pctDelta, current, debutRating };
+      return { ...base, isMe: pid === myId, delta, before, pctDelta, current };
     };
 
     const side = async (ids: Id<"playerProfiles">[], team1: boolean) => {

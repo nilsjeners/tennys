@@ -52,33 +52,22 @@ Beachte die letzte Zeile: Bei gleich vielen Games verliert der Favorit Punkte, w
 
 Zwei Gleichstarke (1000/1000), 6:0 6:0 → **1086 / 914**. Verlieren kann ein etablierter Spieler pro Match höchstens 10 %, mehr setzt er nicht ein. Gewinnen kann der Schwächere dagegen viel: 500 gegen 2000, Sieg 6:0 6:0 → **682 / 1818** (+36 %).
 
-## 2. Einzel: das erste Match (Debüt)
+## 2. Neue Spieler
 
 „Neu“ heißt: Der Spieler hat in dieser Disziplin noch keinen Snapshot, also noch kein gewertetes Match.
 
-**Neu gegen neu:** Beide bekommen 1000. Das Ergebnis ändert nichts. Ab dann sind beide etabliert.
+Neue Spieler zählen mit **1000** und rechnen ganz normal im Pott mit, im Einzel wie im Doppel. Es gibt keine Sonderformel ([Entscheidung 0008](decisions/0008-startwert-1000-ohne-kalibrierung.md), ersetzt die Debüt-Kalibrierung aus [0004](decisions/0004-debuet-deckel.md)).
 
-**Neu gegen etabliert:** Der Neuling wird am Gegner kalibriert:
-
-```
-Vorsprung  = (GamesNeu − GamesEtabl) / (alle Games + 2)        ∈ (−1, 1)
-f          = 10 % · tanh(2 · Vorsprung)                         ∈ (−10 %, +10 %)
-neu Neuling     = rEtabliert · (1 + f)
-neu Etablierter = rEtabliert · (1 − f)
-```
-
-`tanh` ist eine S-Kurve: Kleine Vorsprünge wirken fast linear, große laufen gegen 10 % aus, erreichen sie aber nie.
-
-| Gegner | Ergebnis Neuling | Neuling | Gegner |
+| Neuling (1000) gegen | Ergebnis Neuling | Neuling | Gegner |
 |---|---|---|---|
-| 1000 | 6:0 6:0 | 1094 | 906 |
-| 1000 | 6:4 6:4 | 1035 | 965 |
-| 1000 | 4:6 4:6 | 965 | 1035 |
-| 1500 | 6:4 6:4 | 1552 | 1448 |
+| 1000 (neu oder etabliert) | 6:0 6:0 | 1086 | 914 |
+| 1200 | 6:0 6:0 | 1104 | 1096 |
+| 1200 | 6:4 6:3 | 1036 | 1164 |
+| 1200 | 3:6 4:6 | 984 | 1216 |
 
-Warum so und nicht wie im ursprünglichen Spec: [Entscheidung 0004](decisions/0004-debuet-deckel.md).
+Ein Einzel-Rating zählt nicht fürs Doppel und umgekehrt: Wer im Einzel 1500 hat, startet im Doppel trotzdem mit 1000.
 
-**Achtung, nicht nullsummig:** Beim Debüt bringt der Neuling neue Punkte ins System. In der letzten Zeile hatte nur der Gegner vorher Punkte (1500), danach existieren 3000. Punkte entstehen nur, wenn neue Spieler einsteigen (Debüt, neu gegen neu, Doppel-Neuling), und am Floor. Sonst ist jedes Match nullsummig (±1 durch Rundung).
+**Punkte entstehen** nur am Floor (Abschnitt unten) und durch Rundung. Sonst ist jedes Match nullsummig (±1 durch Rundung). Neue Spieler bringen ihre 1000 mit ins System.
 
 ## 3. Doppel
 
@@ -96,12 +85,12 @@ Folge: Beide Partner ändern sich **um denselben Prozentsatz**. Der Stärkere be
 - **A1: 1222 (+22), A2: 815 (+15)**, beide ≈ +1,8 %
 - **B1, B2: je 982 (−18)**
 
-Neue Spieler zählen im Doppel einfach mit 1000. Eine Debüt-Kalibrierung wie im Einzel gibt es hier nicht.
+Neue Spieler zählen mit 1000, siehe Abschnitt 2.
 
 ## Was das System drumherum tut
 
 - **Snapshot:** Jedes Match schreibt pro Spieler einen `strengthSnapshot` (vorher, nachher, Delta). Daraus entstehen Verlauf und Statistik.
-- **Anzeige:** Die App zeigt die Änderung als Prozent (`pctDelta` = Delta / vorher, 1 Nachkommastelle). Ausnahme Einzel-Debüt: Dort zeigt das Match-Detail „Einstieg 1083“ (Wert nach dem Match), weil der Wert kalibriert und nicht von 1000 aus verändert wird.
+- **Anzeige:** Die App zeigt die Änderung als Prozent (`pctDelta` = Delta / vorher, 1 Nachkommastelle).
 - **Löschen:** Das letzte Match setzt alle Beteiligten auf den vorherigen Snapshot zurück, ohne Vorgänger auf 1000. Siehe [Entscheidung 0003](decisions/0003-matches-unveraenderlich.md).
 - **Rundung und Floor:** Weil jeder einzeln gerundet wird, kann die Summe um ±1 abweichen. Wer unter 100 fallen würde, bleibt bei 100. Dabei entstehen ebenfalls Punkte.
 

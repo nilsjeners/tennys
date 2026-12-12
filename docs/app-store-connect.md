@@ -74,7 +74,7 @@ Erhobene Daten — alle **mit Identität verknüpft**, **nicht für Tracking**:
 | Kontaktinfos → E-Mail-Adresse | App-Funktionalität |
 | Kontaktinfos → Name (Anzeigename) | App-Funktionalität |
 | Nutzerinhalte → Fotos oder Videos (Profilbild) | App-Funktionalität |
-| Nutzerinhalte → Andere Nutzerinhalte (Matches, Beiträge, Kommentare, Reaktionen) | App-Funktionalität |
+| Nutzerinhalte → Andere Nutzerinhalte (Matches, Kommentare, Reaktionen) | App-Funktionalität |
 | Kennungen → Nutzer-ID | App-Funktionalität |
 | Nutzungsdaten → Produktinteraktion (Tage und Zeitpunkt der App-Nutzung) | Analysen |
 | Andere Daten → Andere Datentypen (Geschlecht, Spielhand, Spielstärke, Stadt) | App-Funktionalität |
@@ -96,7 +96,7 @@ Alle Inhaltskategorien (Gewalt, Sexualität, Drogen, Glücksspiel, Horror, Mediz
 
 | Frage | Antwort |
 |---|---|
-| Nutzergenerierte Inhalte | **Ja** (Kommentare, Profilbilder, Beiträge; Melden & Blockieren vorhanden) |
+| Nutzergenerierte Inhalte | **Ja** (Kommentare, Profilbilder; Melden & Blockieren vorhanden) |
 | Messaging/Chat | **Nein** (nur Kommentare unter Matches, keine Direktnachrichten) |
 | Werbung | Nein |
 | Unbeschränkter Webzugriff | Nein |
@@ -118,7 +118,7 @@ Im Prod-Deployment anlegen, nicht im Dev:
 3. E-Mail und Passwort unter „Informationen zur App-Prüfung“ eintragen. Den Account nicht löschen, solange die App im Store ist (Apple prüft jedes Update).
 
 
-„Enthält deine App Inhalte Dritter?“ → **Ja** (nutzergenerierte Inhalte: Beiträge, Profilbilder) → „Hast du die Rechte?“ → **Ja** (Nutzungsbedingungen).
+„Enthält deine App Inhalte Dritter?“ → **Ja** (nutzergenerierte Inhalte: Kommentare, Profilbilder) → „Hast du die Rechte?“ → **Ja** (Nutzungsbedingungen).
 
 ## Kontaktinformationen (App-Prüfung)
 

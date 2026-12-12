@@ -12,67 +12,21 @@ function assert(cond, msg) {
   }
 }
 
-// ── §4.2 Debüt-Kalibrierung: harte ±10 %-Schranke ─────────────────────────
-// Regression: vorher rB × (gamesA+1)/(gamesB+1) ohne Deckel — ein 6:0 6:0
-// gegen einen 1000er ergab 13000.
+// ── §4 Neue Spieler: zählen mit 1000, normaler Pott (Entscheidung 0008) ──
+// Regression: früher Kalibrierung am Gegner (0004), davor 13000 nach 6:0 6:0.
 {
-  const r = calcSingles(START_RATING, START_RATING, 12, 0, true, false);
-  assert(r.ratingA === 1094, `Kantersieg im Debüt bleibt gedeckelt (${r.ratingA}, war 13000)`);
-  assert(r.ratingB === 906, `Etablierter bewegt sich spiegelbildlich mit (${r.ratingB})`);
+  const r = calcSingles(1500, 1200, 12, 0, true, false);
+  assert(r.ratingA === 1104, `Neuling rechnet ab 1000, nicht ab gespeichertem Wert (${r.ratingA})`);
+  assert(r.ratingB === 1096, `Etablierter zahlt normal in den Pott (${r.ratingB})`);
 }
-
-// Selbst absurd einseitige Ergebnisse überschreiten die Grenze nie (tanh).
-{
-  const max = Math.round(START_RATING * (1 + P_PERCENT));
-  const min = Math.round(START_RATING * (1 - P_PERCENT));
-  const hoch = calcSingles(START_RATING, START_RATING, 600, 0, true, false);
-  const tief = calcSingles(START_RATING, START_RATING, 0, 600, true, false);
-  assert(hoch.ratingA < max, `60:0-Extrem bleibt unter +10 % (${hoch.ratingA} < ${max})`);
-  assert(tief.ratingA > min, `0:60-Extrem bleibt über −10 % (${tief.ratingA} > ${min})`);
-}
-
-// Symmetrie: Sieg und Niederlage spiegeln sich um rB.
-{
-  const sieg = calcSingles(START_RATING, START_RATING, 12, 4, true, false);
-  const nied = calcSingles(START_RATING, START_RATING, 4, 12, true, false);
-  assert(sieg.ratingA + nied.ratingA === 2 * START_RATING, `Sieg/Niederlage symmetrisch um rB (${sieg.ratingA}/${nied.ratingA})`);
-}
-
-// Gleichstand bewegt nichts.
-{
-  const r = calcSingles(START_RATING, START_RATING, 6, 6, true, false);
-  assert(r.ratingA === START_RATING && r.ratingB === START_RATING, `Gleichstand lässt beide unverändert`);
-}
-
-// Monotonie: mehr eigene Games darf das Debüt-Rating nie senken.
-{
-  let prev = -Infinity, mono = true;
-  for (let g = 0; g <= 24; g++) {
-    const v = calcSingles(START_RATING, START_RATING, g, 12, true, false).ratingA;
-    if (v < prev) mono = false;
-    prev = v;
-  }
-  assert(mono, `Debüt-Rating ist monoton im Games-Vorsprung`);
-}
-
-// Skaliert am Gegner-Rating, nicht absolut: gegen einen 2000er landet der
-// Neuling bei ~2000 ±10 %, nicht bei ~1000.
-{
-  const r = calcSingles(START_RATING, 2000, 12, 0, true, false);
-  assert(r.ratingA > 2000 && r.ratingA <= 2200, `Kalibrierung skaliert am Gegner-Rating (${r.ratingA})`);
-}
-
-// Seitenunabhängigkeit: dasselbe Spiel mit vertauschten Rollen spiegelt sich.
-{
-  const links = calcSingles(START_RATING, START_RATING, 12, 4, true, false);
-  const rechts = calcSingles(START_RATING, START_RATING, 4, 12, false, true);
-  assert(links.ratingA === rechts.ratingB && links.ratingB === rechts.ratingA, `neu-links und neu-rechts sind spiegelbildlich`);
-}
-
-// ── §4.1 Neu vs. Neu ──────────────────────────────────────────────────────
 {
   const r = calcSingles(START_RATING, START_RATING, 12, 0, true, true);
-  assert(r.ratingA === START_RATING && r.ratingB === START_RATING, `neu-vs-neu bewegt nichts (§4.1)`);
+  assert(r.ratingA === 1086 && r.ratingB === 914, `neu-vs-neu rechnet normal (${r.ratingA}/${r.ratingB})`);
+}
+{
+  const neu = calcSingles(START_RATING, 1200, 12, 4, true, false);
+  const etabl = calcSingles(START_RATING, 1200, 12, 4, false, false);
+  assert(neu.ratingA === etabl.ratingA && neu.ratingB === etabl.ratingB, `Neuling mit 1000 = Etablierter mit 1000`);
 }
 
 // ── §3 Etabliert vs. Etabliert: Nullsummen-Pott ───────────────────────────

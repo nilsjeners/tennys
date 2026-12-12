@@ -55,13 +55,12 @@ Deployment and backward-compat rules: [`README.md`](README.md), [decision 0005](
 - **Matches reference PlayerProfile, not User.** Unclaimed (coach-created) profiles collect history; QR claim only sets `ownerUserId`. A profile belongs to at most one Club. → [0002](docs/decisions/0002-match-referenziert-playerprofile.md)
 - **Matches are immutable.** Only the creator can delete, and only if it is every participant's most recent match of that discipline. Delete atomically removes match, result, its snapshots, comments, reactions, and resets each rating to the prior snapshot (or 1000). → [0003](docs/decisions/0003-matches-unveraenderlich.md)
 - **Two separate ratings** `ratingSingles` / `ratingDoubles` (TPRS v2, start 1000, floor 100). Legacy `currentStrength` is read-only. → [`docs/rating.md`](docs/rating.md)
-- **Singles debut is capped at ±10 %** of the established player's rating (`tanh`), established player moves mirror-symmetrically. Supersedes the original spec (Δ=0, uncapped). Do not "restore" Δ=0 as a bug fix. → [0004](docs/decisions/0004-debuet-deckel.md)
+- **New players start at 1000 in both disciplines, no debut calibration.** They enter the normal pot like everyone else (also new vs new). Supersedes the ±10 % debut cap. → [0008](docs/decisions/0008-startwert-1000-ohne-kalibrierung.md)
 - **Ratings and snapshots are derived data.** Any change to `rating.ts` invalidates all stored values. No in-app recompute tool; a formula change needs a one-off replay outside the app.
 - Reactions: tennis-specific types, one row per `(matchId, userId)`; re-reacting changes the type.
 - Notifications: stored rows with read status, not computed on the fly.
-- Media attaches only to Posts.
 - **No coach-created profiles or QR claim at launch.** Data model keeps `ownerUserId`/`createdByCoachId`; don't build the feature or advertise it without asking. → [0007](docs/decisions/0007-kein-profile-anlegen-zum-launch.md)
-- Comments: decision says Posts only, schema attaches them to matches. Open question in `docs/TODO.md` — don't change either side without asking.
+- **Comments attach to matches.** No Posts feature at launch; photos may come later, attached to the match. `posts`/`media` tables stay unused. → [0009](docs/decisions/0009-kommentare-am-match.md)
 
 Not covered here or in `docs/`? Ask, don't guess.
 
