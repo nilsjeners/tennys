@@ -248,7 +248,7 @@ body {
 
 /* ---------- admin reports ---------- */
 
-.admin { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+.admin { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
 .admin-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
 .admin-head h1 { margin: 0; font-size: 44px; color: var(--court-green); }
 .link { border: 0; background: none; font: inherit; color: var(--court-green-light); font-weight: 600; cursor: pointer; }
@@ -264,3 +264,21 @@ body {
   background: var(--white); font: inherit; font-size: 14px; font-weight: 600; color: #b0301a; cursor: pointer;
 }
 .report-actions button.quiet { color: var(--ink-secondary); }
+
+/* ---------- admin dashboard ---------- */
+
+.admin-nav { display: flex; gap: 16px; }
+.admin-nav [aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.segmented { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: 999px; background: var(--white); border: 1px solid var(--border); }
+.segmented button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; color: var(--ink-secondary); cursor: pointer; }
+.segmented button[aria-pressed="true"] { background: var(--court-green); color: var(--lime); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.tile { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; }
+.tile h2 { margin: 0; }
+.tile-value { margin: 6px 0 0; font-size: 48px; line-height: 1; color: var(--court-green); }
+.tile .muted { margin: 2px 0 0; }
+.bars { display: flex; align-items: flex-end; gap: 1px; height: 72px; margin-top: 14px; }
+.bar { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.bar span { display: block; width: 100%; min-height: 1px; background: var(--court-green-light); border-radius: 2px 2px 0 0; }
+.bar:hover span { background: var(--lime-text); }
+.bars-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; }
