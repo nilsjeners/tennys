@@ -108,6 +108,10 @@ const de = {
   "auth.forgot.submit": "Link senden",
   "auth.forgot.sent": "Wenn es ein Konto mit dieser Adresse gibt, ist die E-Mail unterwegs. Schau auch im Spam-Ordner nach.",
   "auth.forgot.failed": "E-Mail konnte nicht gesendet werden. Bitte versuche es später erneut.",
+  // ── emails (sent server-side; {url} is required) ─────────────────────────
+  "email.resetPassword.subject": "Tennys: Passwort zurücksetzen",
+  "email.resetPassword.body":
+    "Hallo,\n\nüber diesen Link setzt du dein Tennys-Passwort zurück (1 Stunde gültig):\n{url}\n\nDu hast das nicht angefordert? Dann ignoriere diese E-Mail.",
   "auth.reset.title": "Neues Passwort",
   "auth.reset.subtitle": "Wähle ein neues Passwort mit mindestens 8 Zeichen.",
   "auth.reset.submit": "Passwort speichern",
@@ -482,6 +486,9 @@ const en: Record<TranslationKey, string> = {
   "auth.forgot.submit": "Send link",
   "auth.forgot.sent": "If an account exists for this address, the email is on its way. Check your spam folder too.",
   "auth.forgot.failed": "Couldn't send the email. Please try again later.",
+  "email.resetPassword.subject": "Tennys: Reset your password",
+  "email.resetPassword.body":
+    "Hi,\n\nuse this link to reset your Tennys password (valid for 1 hour):\n{url}\n\nDidn't ask for this? Just ignore this email.",
   "auth.reset.title": "New password",
   "auth.reset.subtitle": "Choose a new password with at least 8 characters.",
   "auth.reset.submit": "Save password",

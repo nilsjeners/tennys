@@ -10,6 +10,10 @@ import { LoginForm } from "./LoginForm";
 import { ForgotForm, ResetForm } from "./PasswordReset";
 import { Dashboard } from "./Dashboard";
 import { Reports } from "./Reports";
+import { Texts } from "./Texts";
+import { UserDetail } from "./UserDetail";
+import { Users } from "./Users";
+import type { Id } from "@repo/backend/convex/_generated/dataModel";
 
 type ResetProps = { resetToken?: string; resetError?: string };
 
@@ -51,25 +55,40 @@ function Gate({ resetToken, resetError }: ResetProps) {
   );
 }
 
+const TABS = {
+  dashboard: "Dashboard",
+  users: "Nutzer:innen",
+  texts: "Texte",
+  emails: "E-Mails",
+  reports: "Meldungen",
+} as const;
+type Tab = keyof typeof TABS;
+
 function Admin() {
-  const [tab, setTab] = useState<"dashboard" | "reports">("dashboard");
+  const [tab, setTab] = useState<Tab>("dashboard");
+  const [userId, setUserId] = useState<Id<"users"> | null>(null);
   return (
     <main className="admin">
       <header className="admin-head">
-        <h1 className="display">{tab === "dashboard" ? "Dashboard" : "Meldungen"}</h1>
+        <h1 className="display">{TABS[tab]}</h1>
         <nav className="admin-nav">
-          <button className="link" aria-pressed={tab === "dashboard"} onClick={() => setTab("dashboard")}>
-            Dashboard
-          </button>
-          <button className="link" aria-pressed={tab === "reports"} onClick={() => setTab("reports")}>
-            Meldungen
-          </button>
+          {(Object.keys(TABS) as Tab[]).map((t) => (
+            <button key={t} className="link" aria-pressed={tab === t} onClick={() => { setTab(t); setUserId(null); }}>
+              {TABS[t]}
+            </button>
+          ))}
           <button className="link" onClick={() => void authClient.signOut()}>
             Abmelden
           </button>
         </nav>
       </header>
-      {tab === "dashboard" ? <Dashboard onReports={() => setTab("reports")} /> : <Reports />}
+      {tab === "dashboard" ? <Dashboard onReports={() => setTab("reports")} /> : null}
+      {tab === "users" ? (
+        userId ? <UserDetail userId={userId} onBack={() => setUserId(null)} /> : <Users onOpen={setUserId} />
+      ) : null}
+      {tab === "texts" ? <Texts mode="app" /> : null}
+      {tab === "emails" ? <Texts mode="email" /> : null}
+      {tab === "reports" ? <Reports /> : null}
     </main>
   );
 }
