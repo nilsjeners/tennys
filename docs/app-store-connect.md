@@ -85,7 +85,33 @@ Erhobene Daten — alle **mit Identität verknüpft**, **nicht für Tracking**:
 | Nutzungsdaten → Produktinteraktion (Zeitpunkt der letzten Nutzung) | Analysen |
 | Andere Daten → Andere Datentypen (Geschlecht, Spielhand, Spielstärke, Stadt) | App-Funktionalität |
 
-## Inhaltsrechte (App-Informationen)
+## Altersfreigabe (Fragebogen)
+
+Alle Inhaltskategorien (Gewalt, Sexualität, Drogen, Glücksspiel, Horror, Medizin usw.): **Keine**.
+
+| Frage | Antwort |
+|---|---|
+| Nutzergenerierte Inhalte | **Ja** (Kommentare, Profilbilder, Beiträge; Melden & Blockieren vorhanden) |
+| Messaging/Chat | **Nein** (nur Kommentare unter Matches, keine Direktnachrichten) |
+| Werbung | Nein |
+| Unbeschränkter Webzugriff | Nein |
+| Glücksspiel / Lootboxen | Nein |
+| Altersüberprüfung / Kindersicherung | Nein |
+
+Die Stufe berechnet Apple aus den Antworten.
+
+## Demo-Account (App-Prüfung)
+
+Im Prod-Deployment anlegen, nicht im Dev:
+
+1. In der App (TestFlight-Build) mit E-Mail registrieren, z. B. `review@<deine-domain>`, Passwort aus dem Passwort-Manager. Profilname „Demo Spieler“.
+2. Demo-Daten einspielen (Gegner, Matches, Rangliste):
+   ```bash
+   cd packages/backend
+   npx convex run --prod seed:run '{"email":"review@<deine-domain>"}'
+   ```
+3. E-Mail und Passwort unter „Informationen zur App-Prüfung“ eintragen. Den Account nicht löschen, solange die App im Store ist (Apple prüft jedes Update).
+
 
 „Enthält deine App Inhalte Dritter?“ → **Ja** (nutzergenerierte Inhalte: Beiträge, Profilbilder) → „Hast du die Rechte?“ → **Ja** (Nutzungsbedingungen).
 
@@ -96,5 +122,5 @@ Vor- und Nachname, Telefon, E-Mail der Ansprechperson für Apple. Zusätzlich **
 Hinweis für das Review (Notizen-Feld, Guideline 1.2):
 
 ```
-Reporting and blocking: tap "⋯" next to any comment on a match, or "⋯" on another player's profile, to report the content or block the user. Blocking hides the user's comments, notifications and friend requests in both directions. Reports reach our moderators by push notification and are handled within 24 hours. The Terms of Use (Profile → Settings → Terms of Use) contain a zero-tolerance policy for objectionable content.
+Reporting and blocking: tap "⋯" next to any comment on a match, or "⋯" on another player's profile, to report the content or block the user. Blocking hides the user's comments, notifications and friend requests in both directions. Reports reach our moderators by push notification and are handled within 24 hours. The Terms of Use (Profile → Settings → Terms of Use) contain a zero-tolerance policy for objectionable content. Blocked users can be managed under Profile → Settings → Blocked users. Account deletion: Profile → Settings → Delete account.
 ```
