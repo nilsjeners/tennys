@@ -354,7 +354,7 @@ const de = {
   "update.body": "Diese Version von Tennys wird nicht mehr unterstützt. Bitte aktualisiere die App im App Store bzw. bei Google Play.",
 
   // ── legal: terms ──────────────────────────────────────────────────────────
-  "legal.updated": "Stand: 11. Dezember 2026",
+  "legal.updated": "Stand: 12. Dezember 2026",
   "legal.terms.title": "Nutzungsbedingungen",
   "legal.terms.scope.title": "Geltungsbereich",
   "legal.terms.scope.body":
@@ -379,10 +379,10 @@ const de = {
     "Verantwortlich für die Verarbeitung deiner personenbezogenen Daten im Sinne der DSGVO ist Jeners Consulting GmbH, Spitzwegstr. 10, 42579 Heiligenhaus. Bei Fragen zum Datenschutz erreichst du uns unter hallo@tennys.app.",
   "legal.privacy.data.title": "Erhobene Daten",
   "legal.privacy.data.body":
-    "Wir verarbeiten: Kontodaten (E-Mail-Adresse, Anmeldeart, bei Anmeldung mit Apple oder Google die von dort übermittelte Kennung), Profildaten (Anzeigename, Benutzername, Geschlecht, Spielhand, Spielstärke, Stadt, Profilbild, Verein), Spieldaten (Ergebnisse, Mit- und Gegenspieler:innen, Zeitpunkt, berechnete Wertungen), soziale Inhalte (Freundschaften, Beiträge, Kommentare, Reaktionen), Moderationsdaten (deine Meldungen und Blockierungen sowie Meldungen zu deinen Inhalten) sowie technische Daten (Push-Token deines Geräts, Spracheinstellung, Zeitpunkt der letzten Nutzung). Wir nutzen keine Werbe- oder Analyse-Tracker und verkaufen keine Daten.",
+    "Wir verarbeiten: Kontodaten (E-Mail-Adresse, Anmeldeart, bei Anmeldung mit Apple oder Google die von dort übermittelte Kennung), Profildaten (Anzeigename, Benutzername, Geschlecht, Spielhand, Spielstärke, Stadt, Profilbild, Verein), Spieldaten (Ergebnisse, Mit- und Gegenspieler:innen, Zeitpunkt, berechnete Wertungen), soziale Inhalte (Freundschaften, Beiträge, Kommentare, Reaktionen), Moderationsdaten (deine Meldungen und Blockierungen sowie Meldungen zu deinen Inhalten) sowie technische Daten (Push-Token deines Geräts, Spracheinstellung, Tage und Zeitpunkt deiner App-Nutzung). Wir nutzen keine Werbe- oder Analyse-Tracker und verkaufen keine Daten.",
   "legal.privacy.purpose.title": "Zweck der Verarbeitung",
   "legal.privacy.purpose.body":
-    "Deine Daten werden verarbeitet, um die App bereitzustellen und zu betreiben, dein Profil und deine Spielhistorie darzustellen, Ranglisten und Bewertungen zu berechnen, dich mit anderen Nutzer:innen zu vernetzen sowie um dich über relevante Aktivitäten (z. B. Freundschaftsanfragen, Kommentare) zu benachrichtigen. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO) sowie, soweit erforderlich, deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
+    "Deine Daten werden verarbeitet, um die App bereitzustellen und zu betreiben, dein Profil und deine Spielhistorie darzustellen, Ranglisten und Bewertungen zu berechnen, dich mit anderen Nutzer:innen zu vernetzen sowie um dich über relevante Aktivitäten (z. B. Freundschaftsanfragen, Kommentare) zu benachrichtigen. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO) sowie, soweit erforderlich, deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Außerdem bearbeiten wir Meldungen, um Missbrauch zu verhindern, und erstellen zusammengefasste Nutzungsstatistiken (z. B. Anzahl aktiver Nutzer:innen pro Tag), um die App zu verbessern. Rechtsgrundlage dafür ist unser berechtigtes Interesse an einem sicheren und funktionierenden Angebot (Art. 6 Abs. 1 lit. f DSGVO).",
   "legal.privacy.permissions.title": "Berechtigungen auf deinem Gerät",
   "legal.privacy.permissions.body":
     "Die App fragt nur bei Bedarf nach Zugriff: Kamera zum Scannen von QR-Codes (Bilder werden nicht gespeichert), Fotos zum Setzen eines Profilbilds (nur das ausgewählte Bild wird hochgeladen) und Mitteilungen für Push-Benachrichtigungen. Du kannst jede Berechtigung jederzeit in den Systemeinstellungen widerrufen.",
@@ -730,7 +730,7 @@ const en: Record<TranslationKey, string> = {
   // ── legal: terms ──────────────────────────────────────────────────────────
   // NOTE: English legal copy is a translation of the binding German original
   // and has not been reviewed by counsel. Have a lawyer review before shipping.
-  "legal.updated": "Last updated: 11 December 2026",
+  "legal.updated": "Last updated: 12 December 2026",
   "legal.terms.title": "Terms of Use",
   "legal.terms.scope.title": "Scope",
   "legal.terms.scope.body":
@@ -755,10 +755,10 @@ const en: Record<TranslationKey, string> = {
     "The controller for the processing of your personal data within the meaning of the GDPR is Jeners Consulting GmbH, Spitzwegstr. 10, 42579 Heiligenhaus, Germany. For privacy questions you can reach us at hallo@tennys.app.",
   "legal.privacy.data.title": "Data we collect",
   "legal.privacy.data.body":
-    "We process: account data (email address, sign-in method and, when signing in with Apple or Google, the identifier they provide), profile data (display name, username, gender, playing hand, skill level, city, profile picture, club), match data (results, partners and opponents, timestamps, calculated ratings), social content (friendships, posts, comments, reactions), moderation data (your reports and blocks, and reports about your content) and technical data (your device's push token, language setting, time of last use). We use no advertising or analytics trackers and do not sell data.",
+    "We process: account data (email address, sign-in method and, when signing in with Apple or Google, the identifier they provide), profile data (display name, username, gender, playing hand, skill level, city, profile picture, club), match data (results, partners and opponents, timestamps, calculated ratings), social content (friendships, posts, comments, reactions), moderation data (your reports and blocks, and reports about your content) and technical data (your device's push token, language setting, the days and time you used the app). We use no advertising or analytics trackers and do not sell data.",
   "legal.privacy.purpose.title": "Purpose of processing",
   "legal.privacy.purpose.body":
-    "Your data is processed to provide and operate the app, display your profile and match history, calculate rankings and ratings, connect you with other users, and notify you about relevant activity (e.g. friend requests, comments). The legal basis is performance of the user contract (Art. 6(1)(b) GDPR) and, where required, your consent (Art. 6(1)(a) GDPR).",
+    "Your data is processed to provide and operate the app, display your profile and match history, calculate rankings and ratings, connect you with other users, and notify you about relevant activity (e.g. friend requests, comments). The legal basis is performance of the user contract (Art. 6(1)(b) GDPR) and, where required, your consent (Art. 6(1)(a) GDPR). We also review reports to prevent abuse and compile aggregated usage statistics (e.g. number of active users per day) to improve the app, based on our legitimate interest in a safe, working service (Art. 6(1)(f) GDPR).",
   "legal.privacy.permissions.title": "Device permissions",
   "legal.privacy.permissions.body":
     "The app only asks for access when needed: camera to scan QR codes (no images are stored), photos to set a profile picture (only the selected image is uploaded) and notifications for push messages. You can revoke any permission at any time in your system settings.",

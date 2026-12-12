@@ -6,9 +6,9 @@ Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 ## Offene Fragen
 - [ ] Kommentare: Entscheidung sagt „nur an Posts“, Schema hängt `comments` an `matchId`. Was gilt? → Entscheidung oder Code anpassen.
 - [ ] Doppel-Debüt: Neue Spieler starten fix mit 1000, ohne Kalibrierung wie im Einzel. Gewollt?
+- [ ] Debüt-Anzeige: Beim ersten Einzel wird der Neuling am Gegner kalibriert (rating.md §2). Das Match-Detail zeigt das als Änderung gegenüber 1000, z. B. „+8,3 %“ nach einer Niederlage gegen einen starken Gegner. Stattdessen „Einstieg: 1083“ zeigen?
 
 ## Als Nächstes
-- [ ] Prüfen: Match-Detail zeigt bei einem Seed-Match für **beide** Spieler:innen einen Wertungsverlust (Lena Weber 3:6 4:6 gegen Sophie F.: −4,4 % und −4,2 %). Anzeige oder Rechnung? `rating.ts`/`matches.ts` und Seed-Werte ansehen.
 - [ ] Nach dem Launch: Profile für andere anlegen (Trainer) + QR-Übernahme, siehe [0007](decisions/0007-kein-profile-anlegen-zum-launch.md).
 - [ ] Web: abgemeldet lassen sich Tab-Routen wie `/profil` direkt öffnen (leere Daten, keine Weiterleitung zu `/welcome`). Auth-Gate im `(tabs)`-Layout prüfen.
 
@@ -18,6 +18,8 @@ Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 ## In Arbeit
 
 ## Erledigt
+- [x] Seed: Wertungen falsch (veraltetes Profil, Gegner mit Startwerten ≠ 1000, Matches nicht chronologisch) → Sieger verlor Punkte. Formel war korrekt (2026-12-12)
+- [x] Datenschutzerklärung: tägliche Nutzung, Statistik- und Moderationszweck ergänzt (2026-12-12)
 - [x] Admin-Dashboard: aktive Nutzer, neue Nutzer, Einzel/Doppel, Kommentare, Reaktionen, Freundschaften, offene Meldungen; heute + Verlauf 7–365 Tage (2026-12-12)
 - [x] Blockierte Nutzer:innen: Liste in den Einstellungen zum Aufheben (2026-12-12)
 - [x] Bug: „Folgen“ zeigte „Ihr seid jetzt Freunde!“ auch bei offener Anfrage (2026-12-12)
