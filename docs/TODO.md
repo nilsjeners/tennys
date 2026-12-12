@@ -19,7 +19,7 @@ Schritte im Detail: [launch-runbook.md](launch-runbook.md), Texte: [app-store-co
 - [x] Prod-Deployment `vibrant-bullfrog-303` angelegt, EAS-Umgebungen production/preview gesetzt (PR #15)
 - [x] Convex Prod: alle Env-Variablen gesetzt außer `MIN_APP_VERSION` (optional, ohne Wert kein Zwangs-Update) (geprüft 2026-12-12)
 - [x] Vercel `CONVEX_DEPLOY_KEY`: Production deployt nach `vibrant-bullfrog-303`, Preview nach `tough-bulldog-304` (aus den Build-Logs, 2026-12-12)
-- [ ] Resend: Domain + SPF/DKIM, Mail-Test (Runbook 4). 1 h + bis 24 h DNS
+- [x] Resend: Domain `tennys.app` verifiziert (DKIM, SPF auf `send.`, DMARC), Absender `noreply@tennys.app` in Dev und Prod, Testmail angekommen (2026-12-12). Neue Reset-Mail aus PR #20 im Gerätetest (C) mitprüfen.
 - [ ] Apple Client Secrets: in Prod gesetzt. Ablaufdatum der Prod-Werte im Runbook (Abschnitt 3) und im Kalender eintragen. 5 min
 - [ ] OAuth-Redirects Google/Apple auf Prod (Runbook 5). 45 min
 - [ ] App in App Store Connect anlegen, `ascAppId` in `eas.json` (Runbook 2). 20 min
