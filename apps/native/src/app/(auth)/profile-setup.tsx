@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useMutation, useQuery } from 'convex/react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, Text, TextInput, View } from 'react-native';
 
 import { api } from '@repo/backend/convex/_generated/api';
@@ -33,12 +33,12 @@ export default function ProfileSetup() {
 
   // Social sign-in (Google/Apple) already gave us a name + photo — prefill
   // once instead of making the user retype what they just handed over.
-  useEffect(() => {
-    if (!me || prefilled) return;
+  // State adjusted during render (guarded), not in an effect.
+  if (me && !prefilled) {
+    setPrefilled(true);
     if (me.socialName) setDisplayName(me.socialName);
     if (me.socialImage) setPhoto({ uri: me.socialImage });
-    setPrefilled(true);
-  }, [me, prefilled]);
+  }
 
   const choosePhoto = async (source: 'camera' | 'library') => {
     setPhotoSheet(false);
