@@ -283,8 +283,21 @@ export const setAdmin = internalMutation({
   args: { email: v.string(), admin: v.boolean() },
   handler: async (ctx, args) => {
     const user = await ctx.db.query("users").withIndex("by_email", (q) => q.eq("email", args.email)).unique();
-    if (!user) throw new Error("Kein Nutzer mit dieser E-Mail.");
-    const roles = user.roles.filter((r) => r !== "admin");
-    await ctx.db.patch(user._id, { roles: args.admin ? [...roles, "admin"] : roles });
+    if (user) {
+      const roles = user.roles.filter((r) => r !== "admin");
+      await ctx.db.patch(user._id, { roles: args.admin ? [...roles, "admin"] : roles });
+      return;
+    }
+    // Admin who never set up a profile in the app (e.g. web admin only):
+    // create the app user from the Better Auth login.
+    const { page } = await ctx.runQuery(components.betterAuth.adapter.findMany, {
+      model: "user",
+      where: [{ field: "email", value: args.email }],
+      paginationOpts: { numItems: 1, cursor: null },
+    });
+    const au = page[0] as { _id: string; email: string } | undefined;
+    if (!au) throw new Error("Kein Nutzer mit dieser E-Mail.");
+    if (!args.admin) return;
+    await ctx.db.insert("users", { email: au.email, authProvider: "password", roles: ["player", "admin"], authId: au._id });
   },
 });
