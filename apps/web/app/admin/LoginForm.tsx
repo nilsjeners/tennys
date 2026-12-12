@@ -5,7 +5,7 @@ import { authClient } from "./auth-client";
 
 // Email + password only: social sign-in would redirect to the Convex site host,
 // not back to this admin page. Access is checked server-side (users.roles "admin").
-export function LoginForm() {
+export function LoginForm({ onForgot }: { onForgot: () => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +40,11 @@ export function LoginForm() {
         Anmelden
       </button>
       {error && <p className="error" role="alert">{error}</p>}
+      <p>
+        <button type="button" className="link" onClick={onForgot}>
+          Passwort vergessen?
+        </button>
+      </p>
     </form>
   );
 }

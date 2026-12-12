@@ -32,8 +32,6 @@ export function ActivityGrid({ weeks, locale, todayTs }: { weeks: ActivityWeek[]
   const weekdayFmt = new Intl.DateTimeFormat(locale, { weekday: 'long' });
   const weekdayNames = weeks[0] ? Array.from({ length: 7 }, (_, row) => weekdayFmt.format(weeks[0].startTs + row * DAY_MS)) : [];
 
-  let lastMonth = -1;
-
   // Kept as a single persistent root with onLayout (matches StrengthChart's
   // pattern) — conditionally swapping the whole returned element between
   // renders breaks react-native-web's layout measurement.
@@ -45,9 +43,7 @@ export function ActivityGrid({ weeks, locale, todayTs }: { weeks: ActivityWeek[]
             <View style={{ width: LABEL_W + GAP }} />
             <View style={{ flexDirection: 'row', gap: GAP }}>
               {weeks.map((w, i) => {
-                const month = new Date(w.startTs).getMonth();
-                const showLabel = month !== lastMonth;
-                lastMonth = month;
+                const showLabel = i === 0 || new Date(w.startTs).getMonth() !== new Date(weeks[i - 1].startTs).getMonth();
                 return (
                   <Text key={i} numberOfLines={1} style={{ width: box, overflow: 'visible', fontFamily: fonts.sans, fontSize: 10, color: colors.inkMuted }}>
                     {showLabel ? monthFmt.format(w.startTs) : ''}

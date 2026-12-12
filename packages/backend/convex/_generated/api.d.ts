@@ -18,6 +18,7 @@ import type * as http from "../http.js";
 import type * as i18n from "../i18n.js";
 import type * as lib_activity from "../lib/activity.js";
 import type * as lib_avatar from "../lib/avatar.js";
+import type * as lib_email from "../lib/email.js";
 import type * as lib_locales from "../lib/locales.js";
 import type * as lib_rating from "../lib/rating.js";
 import type * as lib_tennis from "../lib/tennis.js";
@@ -49,6 +50,7 @@ declare const fullApi: ApiFromModules<{
   i18n: typeof i18n;
   "lib/activity": typeof lib_activity;
   "lib/avatar": typeof lib_avatar;
+  "lib/email": typeof lib_email;
   "lib/locales": typeof lib_locales;
   "lib/rating": typeof lib_rating;
   "lib/tennis": typeof lib_tennis;

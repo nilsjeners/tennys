@@ -87,7 +87,7 @@ export default function Login() {
             </Pressable>
           </View>
 
-          <Pressable onPress={() => toast.show(t('auth.login.forgotSoon'), 'info')} hitSlop={6} style={{ alignSelf: 'flex-start', marginTop: 10 }}>
+          <Pressable onPress={() => router.push('/(auth)/forgot-password')} hitSlop={6} style={{ alignSelf: 'flex-start', marginTop: 10 }}>
             <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.courtGreenLight }}>{t('auth.login.forgot')}</Text>
           </Pressable>
 

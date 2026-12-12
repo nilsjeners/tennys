@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Tennys needs camera access to scan QR codes.",
+    "NSPhotoLibraryUsageDescription": "Tennys needs access to your photos to set a profile picture."
+  }
+}

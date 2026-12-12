@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { SiteFooter } from "./SiteFooter";
 
-// Shell for the text subpages (Datenschutz, Impressum, Kontakt).
+// Shell for the text subpages (AGB, Datenschutz, Impressum, Kontakt).
 export function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main>

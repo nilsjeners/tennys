@@ -2,24 +2,30 @@
 
 import { ConvexBetterAuthProvider } from "@convex-dev/better-auth/react";
 import { useConvexAuth } from "convex/react";
+import { useState } from "react";
 import { convex } from "../ConvexClientProvider";
 import { Logo } from "../Logo";
 import { authClient } from "./auth-client";
 import { LoginForm } from "./LoginForm";
+import { ForgotForm, ResetForm } from "./PasswordReset";
 import { Reports } from "./Reports";
 
-export function AdminApp() {
+type ResetProps = { resetToken?: string; resetError?: string };
+
+export function AdminApp(props: ResetProps) {
   return (
     // better-auth 1.6.20 / @convex-dev/better-auth 0.12.x type drift, same cast as apps/native
     <ConvexBetterAuthProvider client={convex} authClient={authClient as never}>
-      <Gate />
+      <Gate {...props} />
     </ConvexBetterAuthProvider>
   );
 }
 
-function Gate() {
+function Gate({ resetToken, resetError }: ResetProps) {
   const { isLoading, isAuthenticated } = useConvexAuth();
-  if (isAuthenticated) return <Reports />;
+  const [forgot, setForgot] = useState(false);
+  const reset = resetToken || resetError;
+  if (isAuthenticated && !reset) return <Reports />;
   return (
     <main className="login-wrap">
       <div className="login">
@@ -30,7 +36,15 @@ function Gate() {
             <p>Tennys Verwaltung</p>
           </div>
         </div>
-        {isLoading ? <p>…</p> : <LoginForm />}
+        {reset ? (
+          <ResetForm token={resetToken} error={resetError} />
+        ) : isLoading ? (
+          <p>…</p>
+        ) : forgot ? (
+          <ForgotForm onBack={() => setForgot(false)} />
+        ) : (
+          <LoginForm onForgot={() => setForgot(true)} />
+        )}
       </div>
     </main>
   );

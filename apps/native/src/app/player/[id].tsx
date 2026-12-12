@@ -44,8 +44,9 @@ export default function PlayerProfile() {
   const onFollow = async () => {
     setMenuOpen(false);
     try {
-      await request({ profileId });
-      toast.show(t('friends.nowFriends'), 'success');
+      // Owned profile → pending request; unclaimed profile → friends at once.
+      const res = await request({ profileId });
+      toast.show(t(res.status === 'friends' ? 'friends.nowFriends' : 'friends.requestSent'), 'success');
     } catch {
       toast.show(t('friends.requestFailed'));
     }
