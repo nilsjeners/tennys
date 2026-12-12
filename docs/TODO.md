@@ -10,11 +10,11 @@ Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 ## Als Nächstes
 - [ ] Web: abgemeldet lassen sich Tab-Routen wie `/profil` direkt öffnen (leere Daten, keine Weiterleitung zu `/welcome`). Auth-Gate im `(tabs)`-Layout prüfen.
 - [ ] Profil → Aktivität: Raster bleibt im Web leer (Konto ohne Spiele, auch vor dem Lint-Fix). Mit Seed-Daten prüfen.
-- [ ] Blockierte Nutzer: Liste in den Einstellungen zum Aufheben (heute nur über das Profil).
 
 ## In Arbeit
 
 ## Erledigt
+- [x] Blockierte Nutzer:innen: Liste in den Einstellungen zum Aufheben (2026-12-12)
 - [x] Bug: „Folgen“ zeigte „Ihr seid jetzt Freunde!“ auch bei offener Anfrage (2026-12-12)
 - [x] ESLint-Fehler in `apps/native` behoben, `pnpm lint` läuft in CI (2026-12-12)
 - [x] Secrets (`KEYS/`, `apple-client-secret.mjs`) nach `~/Secrets/tennys/` verschoben (2026-12-11)

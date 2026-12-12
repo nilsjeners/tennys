@@ -151,6 +151,22 @@ export const unblock = mutation({
 });
 
 // Did I block this profile? Powers the profile menu (Blockieren / Blockierung aufheben).
+// Settings → blocked users, so a block can be lifted without finding the profile.
+export const listBlocked = query({
+  args: {},
+  handler: async (ctx) => {
+    const me = await currentProfile(ctx);
+    if (!me) return [];
+    const mine = await ctx.db.query("blocks").withIndex("by_blocker", (q) => q.eq("blockerUserId", me.user._id)).collect();
+    const out = [];
+    for (const b of mine) {
+      const p = await ctx.db.get(b.blockedProfileId);
+      if (p && !p.isDeleted) out.push({ profileId: p._id, name: p.displayName, avatarUrl: await avatarUrl(ctx, p.avatarStorageId) });
+    }
+    return out;
+  },
+});
+
 export const isBlocked = query({
   args: { profileId: v.id("playerProfiles") },
   handler: async (ctx, args) => {
