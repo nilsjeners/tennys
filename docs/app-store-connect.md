@@ -76,7 +76,7 @@ Erhobene Daten — alle **mit Identität verknüpft**, **nicht für Tracking**:
 | Nutzerinhalte → Fotos oder Videos (Profilbild) | App-Funktionalität |
 | Nutzerinhalte → Andere Nutzerinhalte (Matches, Beiträge, Kommentare, Reaktionen) | App-Funktionalität |
 | Kennungen → Nutzer-ID | App-Funktionalität |
-| Nutzungsdaten → Produktinteraktion (Zeitpunkt der letzten Nutzung) | Analysen |
+| Nutzungsdaten → Produktinteraktion (Tage und Zeitpunkt der App-Nutzung) | Analysen |
 | Andere Daten → Andere Datentypen (Geschlecht, Spielhand, Spielstärke, Stadt) | App-Funktionalität |
 
 ## Screenshots (6,9"-iPhone, 1320 × 2868)

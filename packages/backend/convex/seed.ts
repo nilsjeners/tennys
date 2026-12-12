@@ -6,19 +6,22 @@ import { seasonForDate } from "./lib/tennis";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-type Opp = { name: string; username: string; skill: "beginner" | "intermediate" | "pro"; strength: number; city: string };
+// No preset ratings: opponents have no snapshots, so their first match is a
+// debut (rating derived from the opponent, docs/rating.md). A preset value would
+// only show up as a misleading "before" (a winning debutant losing points).
+type Opp = { name: string; username: string; skill: "beginner" | "intermediate" | "pro"; city: string };
 
 const OPPONENTS: Opp[] = [
-  { name: "Marcus R.", username: "marcusr", skill: "pro", strength: 1180, city: "München" },
-  { name: "Sam K.", username: "samk", skill: "pro", strength: 1120, city: "München" },
-  { name: "Tom C.", username: "tomc", skill: "intermediate", strength: 1040, city: "Augsburg" },
-  { name: "Jamie K.", username: "jamiek", skill: "intermediate", strength: 1000, city: "München" },
-  { name: "Alex L.", username: "alexl", skill: "beginner", strength: 960, city: "Dachau" },
-  { name: "Lena M.", username: "lenam", skill: "intermediate", strength: 1060, city: "München" },
-  { name: "David H.", username: "davidh", skill: "intermediate", strength: 980, city: "München" },
-  { name: "Paul K.", username: "paulk", skill: "intermediate", strength: 1010, city: "Freising" },
-  { name: "Sophie F.", username: "sophief", skill: "pro", strength: 1090, city: "München" },
-  { name: "Robin T.", username: "robint", skill: "beginner", strength: 940, city: "München" },
+  { name: "Marcus R.", username: "marcusr", skill: "pro", city: "München" },
+  { name: "Sam K.", username: "samk", skill: "pro", city: "München" },
+  { name: "Tom C.", username: "tomc", skill: "intermediate", city: "Augsburg" },
+  { name: "Jamie K.", username: "jamiek", skill: "intermediate", city: "München" },
+  { name: "Alex L.", username: "alexl", skill: "beginner", city: "Dachau" },
+  { name: "Lena M.", username: "lenam", skill: "intermediate", city: "München" },
+  { name: "David H.", username: "davidh", skill: "intermediate", city: "München" },
+  { name: "Paul K.", username: "paulk", skill: "intermediate", city: "Freising" },
+  { name: "Sophie F.", username: "sophief", skill: "pro", city: "München" },
+  { name: "Robin T.", username: "robint", skill: "beginner", city: "München" },
 ];
 
 // Populate demo data for the given user. Idempotent: no-op if data exists.
@@ -55,8 +58,8 @@ export const run = internalMutation({
         handedness: "right",
         skillLevel: o.skill,
         city: o.city,
-        ratingSingles: o.strength,
-        ratingDoubles: o.strength,
+        ratingSingles: 1000,
+        ratingDoubles: 1000,
         createdByCoachId: me.user._id,
       });
     }
@@ -73,12 +76,15 @@ export const run = internalMutation({
     }
 
     const now = Date.now();
+    // Re-read every time: logCompletedMatch rates from the doc it gets, and each
+    // match changes the rating. Matches are logged oldest first for the same reason.
     const opp = async (name: string) => (await ctx.db.get(ids[name]))!;
+    const self = async () => (await ctx.db.get(me.profile._id))!;
 
     // Completed history (drives history, ranking, stats, monthly chart).
     const log = async (name: string, daysAgo: number, sets: [number, number][]) =>
       logCompletedMatch(ctx, {
-        team1: [me.profile],
+        team1: [await self()],
         team2: [await opp(name)],
         createdByUserId: me.user._id,
         sets: sets.map(([a, b]) => ({ team1Games: a, team2Games: b })),
@@ -86,19 +92,19 @@ export const run = internalMutation({
         place: "Stadtpark",
       });
 
-    await log("Marcus R.", 8, [[6, 3], [6, 4]]);
-    await log("Jamie K.", 10, [[4, 6], [5, 7]]);
-    await log("Sam K.", 12, [[6, 1], [6, 3]]);
-    await log("Tom C.", 15, [[7, 5], [6, 4]]);
-    await log("Alex L.", 22, [[6, 2], [6, 2]]);
-    await log("David H.", 40, [[6, 4], [3, 6], [6, 4]]);
-    await log("Paul K.", 55, [[6, 0], [6, 1]]);
     await log("Sophie F.", 70, [[3, 6], [4, 6]]);
+    await log("Paul K.", 55, [[6, 0], [6, 1]]);
+    await log("David H.", 40, [[6, 4], [3, 6], [6, 4]]);
+    await log("Alex L.", 22, [[6, 2], [6, 2]]);
+    await log("Tom C.", 15, [[7, 5], [6, 4]]);
+    await log("Sam K.", 12, [[6, 1], [6, 3]]);
+    await log("Jamie K.", 10, [[4, 6], [5, 7]]);
+    await log("Marcus R.", 8, [[6, 3], [6, 4]]);
 
     // Doubles history (drives ratingDoubles + unlocks a Team-Lounge with Lena M.).
     const logDoubles = async (partner: string, oppA: string, oppB: string, daysAgo: number, sets: [number, number][]) =>
       logCompletedMatch(ctx, {
-        team1: [me.profile, await opp(partner)],
+        team1: [await self(), await opp(partner)],
         team2: [await opp(oppA), await opp(oppB)],
         createdByUserId: me.user._id,
         sets: sets.map(([a, b]) => ({ team1Games: a, team2Games: b })),
@@ -106,9 +112,9 @@ export const run = internalMutation({
         place: "Stadtpark",
       });
 
-    await logDoubles("Lena M.", "Sam K.", "Tom C.", 6, [[6, 4], [6, 3]]);
-    await logDoubles("Lena M.", "Marcus R.", "Jamie K.", 20, [[4, 6], [6, 7]]);
     await logDoubles("Lena M.", "Sam K.", "Alex L.", 34, [[6, 2], [6, 4]]);
+    await logDoubles("Lena M.", "Marcus R.", "Jamie K.", 20, [[4, 6], [6, 7]]);
+    await logDoubles("Lena M.", "Sam K.", "Tom C.", 6, [[6, 4], [6, 3]]);
 
     // Upcoming scheduled match (Home "Dein nächstes Match").
     const today18 = new Date();
