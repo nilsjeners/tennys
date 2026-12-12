@@ -22,6 +22,20 @@ npx convex env set --prod MIN_APP_VERSION 1.0.0
 
 Den Deploy Key (Production) in Vercel als `CONVEX_DEPLOY_KEY` hinterlegen. Der Build von `apps/web` deployt dann das Backend mit (`apps/web/vercel.json`).
 
+## 1b. Domain `tennys.app` für die Website
+
+Website (Landing, Rechtstexte, Admin) läuft auf Vercel, die Domain liegt bei Strato. Mail (`hallo@`, Resend auf `send.`) bleibt unberührt.
+
+1. **Erst mergen:** Der PR mit `https://tennys.app` in `trustedOrigins` (`convex/auth.ts`) muss auf Prod sein, sonst scheitert der Admin-Login auf der neuen Domain.
+2. **Vercel:** Projekt → Settings → Domains → `tennys.app` hinzufügen, dann `www.tennys.app` hinzufügen und auf `tennys.app` weiterleiten lassen. Vercel zeigt die nötigen DNS-Werte an.
+3. **Strato** (DNS-Verwaltung von `tennys.app`):
+   - A-Record `@` auf den Wert von Vercel (in der Regel `76.76.21.21`) statt `81.169.145.94`.
+   - `www`: CNAME auf `cname.vercel-dns.com` (bzw. den Wert von Vercel).
+   - MX, SPF, DKIM (`resend._domainkey`), `send` und `_dmarc` **nicht** anfassen.
+4. Warten, bis Vercel bei beiden Domains „Valid Configuration“ zeigt (Zertifikat kommt automatisch). Test: `https://tennys.app/datenschutz` lädt, Admin-Login klappt.
+
+`tennys.vercel.app` bleibt erreichbar und in `trustedOrigins`.
+
 ## 2. EAS (Production-Build)
 
 Erledigt (12.12.2026): Die Backend-Adressen liegen als EAS-Umgebungsvariablen auf expo.dev, nicht im Repo. `eas.json` wählt sie pro Profil über `environment`:
