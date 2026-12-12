@@ -1,6 +1,6 @@
 import { v } from "convex/values";
 import { authComponent, IOS_BUNDLE_ID } from "./auth";
-import { internalAction, mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
+import { internalAction, internalMutation, mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
 import { components, internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { avatarUrl } from "./lib/avatar";
@@ -274,5 +274,17 @@ export const revokeApple = internalAction({
       const rev = await post("revoke", { client_id: IOS_BUNDLE_ID, client_secret: secret, token: json.refresh_token, token_type_hint: "refresh_token" });
       if (!rev.ok) console.error("Apple revoke (native token) failed", rev.status, await rev.text());
     }
+  },
+});
+
+// Grant or revoke the admin role (web admin + report pushes). CLI only:
+//   npx convex run users:setAdmin '{"email":"you@example.com","admin":true}'
+export const setAdmin = internalMutation({
+  args: { email: v.string(), admin: v.boolean() },
+  handler: async (ctx, args) => {
+    const user = await ctx.db.query("users").withIndex("by_email", (q) => q.eq("email", args.email)).unique();
+    if (!user) throw new Error("Kein Nutzer mit dieser E-Mail.");
+    const roles = user.roles.filter((r) => r !== "admin");
+    await ctx.db.patch(user._id, { roles: args.admin ? [...roles, "admin"] : roles });
   },
 });

@@ -68,4 +68,11 @@ Ohne diese Variablen erscheint in der App die Erfolgsmeldung, aber es kommt kein
 
 ## 7. Admin
 
-Dein Admin-Konto braucht im Prod-Deployment die Rolle `admin` (Convex-Dashboard → Tabelle `users` → `roles`) und ein Passwort-Login für den Web-Admin. Push in der App erlauben, damit Meldungen ankommen (Apple erwartet eine Reaktion innerhalb von 24 Stunden).
+Dein Admin-Konto braucht im Prod-Deployment die Rolle `admin` und ein Passwort-Login für den Web-Admin:
+
+```bash
+cd packages/backend
+npx convex run --prod users:setAdmin '{"email":"DEINE-MAIL","admin":true}'
+```
+
+ Push in der App erlauben, damit Meldungen ankommen (Apple erwartet eine Reaktion innerhalb von 24 Stunden).
