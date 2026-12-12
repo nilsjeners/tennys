@@ -75,8 +75,9 @@ export const me = query({
   },
 });
 
-// Heartbeat: stamp the signed-in user's lastActiveAt. Called once when the app
-// opens (tabs layout mount). No-op when not signed in / no app user yet.
+// Heartbeat: stamp the signed-in user's lastActiveAt and log one dailyActive row
+// per day. Called when the app opens or comes to the foreground. No-op when not
+// signed in / no app user yet.
 export const touchActive = mutation({
   args: {},
   handler: async (ctx) => {
@@ -85,6 +86,12 @@ export const touchActive = mutation({
     const user = await appUserFor(ctx, au);
     if (!user) return;
     await ctx.db.patch(user._id, { lastActiveAt: Date.now() });
+    const day = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+    const seen = await ctx.db
+      .query("dailyActive")
+      .withIndex("by_user_day", (q) => q.eq("userId", user._id).eq("day", day))
+      .first();
+    if (!seen) await ctx.db.insert("dailyActive", { userId: user._id, day });
   },
 });
 

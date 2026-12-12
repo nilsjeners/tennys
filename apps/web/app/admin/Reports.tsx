@@ -3,7 +3,6 @@
 import { api } from "@repo/backend/convex/_generated/api";
 import type { Id } from "@repo/backend/convex/_generated/dataModel";
 import { useMutation, useQuery } from "convex/react";
-import { authClient } from "./auth-client";
 
 const REASON: Record<string, string> = {
   spam: "Spam",
@@ -26,13 +25,7 @@ export function Reports() {
   };
 
   return (
-    <main className="admin">
-      <header className="admin-head">
-        <h1 className="display">Meldungen</h1>
-        <button className="link" onClick={() => void authClient.signOut()}>
-          Abmelden
-        </button>
-      </header>
+    <>
 
       {reports === undefined ? <p>…</p> : null}
       {reports === null ? <p className="error">Kein Admin-Zugang für dieses Konto.</p> : null}
@@ -77,6 +70,6 @@ export function Reports() {
           </div>
         </article>
       ))}
-    </main>
+    </>
   );
 }

@@ -8,6 +8,7 @@ import { Logo } from "../Logo";
 import { authClient } from "./auth-client";
 import { LoginForm } from "./LoginForm";
 import { ForgotForm, ResetForm } from "./PasswordReset";
+import { Dashboard } from "./Dashboard";
 import { Reports } from "./Reports";
 
 type ResetProps = { resetToken?: string; resetError?: string };
@@ -25,7 +26,7 @@ function Gate({ resetToken, resetError }: ResetProps) {
   const { isLoading, isAuthenticated } = useConvexAuth();
   const [forgot, setForgot] = useState(false);
   const reset = resetToken || resetError;
-  if (isAuthenticated && !reset) return <Reports />;
+  if (isAuthenticated && !reset) return <Admin />;
   return (
     <main className="login-wrap">
       <div className="login">
@@ -46,6 +47,29 @@ function Gate({ resetToken, resetError }: ResetProps) {
           <LoginForm onForgot={() => setForgot(true)} />
         )}
       </div>
+    </main>
+  );
+}
+
+function Admin() {
+  const [tab, setTab] = useState<"dashboard" | "reports">("dashboard");
+  return (
+    <main className="admin">
+      <header className="admin-head">
+        <h1 className="display">{tab === "dashboard" ? "Dashboard" : "Meldungen"}</h1>
+        <nav className="admin-nav">
+          <button className="link" aria-pressed={tab === "dashboard"} onClick={() => setTab("dashboard")}>
+            Dashboard
+          </button>
+          <button className="link" aria-pressed={tab === "reports"} onClick={() => setTab("reports")}>
+            Meldungen
+          </button>
+          <button className="link" onClick={() => void authClient.signOut()}>
+            Abmelden
+          </button>
+        </nav>
+      </header>
+      {tab === "dashboard" ? <Dashboard onReports={() => setTab("reports")} /> : <Reports />}
     </main>
   );
 }

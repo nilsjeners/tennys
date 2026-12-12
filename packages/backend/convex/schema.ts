@@ -251,4 +251,11 @@ export default defineSchema({
     token: v.string(),
     platform: v.optional(v.string()),
   }).index("by_user", ["userId"]),
+
+  // One row per user and day (Europe/Berlin) the app was opened. Feeds the
+  // DAU chart in the web admin; users.lastActiveAt only keeps the latest time.
+  dailyActive: defineTable({
+    userId: v.id("users"),
+    day: v.string(), // "YYYY-MM-DD"
+  }).index("by_user_day", ["userId", "day"]),
 });

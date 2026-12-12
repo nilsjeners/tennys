@@ -12,9 +12,13 @@ Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 - [ ] Nach dem Launch: Profile für andere anlegen (Trainer) + QR-Übernahme, siehe [0007](decisions/0007-kein-profile-anlegen-zum-launch.md).
 - [ ] Web: abgemeldet lassen sich Tab-Routen wie `/profil` direkt öffnen (leere Daten, keine Weiterleitung zu `/welcome`). Auth-Gate im `(tabs)`-Layout prüfen.
 
+- [ ] Admin-Dashboard: „Aktive Nutzer“ zählt App-Öffnungen erst ab Einführung von `dailyActive` (12.12.2026), davor nur Nutzer mit Match/Kommentar/Reaktion. Das Öffnen aus dem Hintergrund zählt erst mit dem nächsten App-Build.
+- [ ] Admin-Dashboard liest pro Aufruf bis zu ein Jahr an Zeilen. Bei vielen Nutzern auf `@convex-dev/aggregate` umstellen.
+
 ## In Arbeit
 
 ## Erledigt
+- [x] Admin-Dashboard: aktive Nutzer, neue Nutzer, Einzel/Doppel, Kommentare, Reaktionen, Freundschaften, offene Meldungen; heute + Verlauf 7–365 Tage (2026-12-12)
 - [x] Blockierte Nutzer:innen: Liste in den Einstellungen zum Aufheben (2026-12-12)
 - [x] Bug: „Folgen“ zeigte „Ihr seid jetzt Freunde!“ auch bei offener Anfrage (2026-12-12)
 - [x] ESLint-Fehler in `apps/native` behoben, `pnpm lint` läuft in CI (2026-12-12)
