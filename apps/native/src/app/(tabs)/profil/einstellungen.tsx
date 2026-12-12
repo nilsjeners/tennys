@@ -20,7 +20,7 @@ import { colors, fonts, radii } from '@/theme/tokens';
 
 type Icon = React.ComponentProps<typeof Feather>['name'];
 
-const SUPPORT_URL = 'https://tennys.vercel.app/kontakt';
+const SUPPORT_URL = 'https://tennys.app/kontakt';
 
 export default function Einstellungen() {
   const router = useRouter();

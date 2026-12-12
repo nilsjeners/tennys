@@ -16,6 +16,7 @@ Schritte im Detail: [launch-runbook.md](launch-runbook.md), Texte: [app-store-co
 
 **B. Konten & Infrastruktur**
 - [x] Landing Page und Rechtstexte live (`tennys.vercel.app`: Start, Datenschutz, Kontakt, AGB, Impressum)
+- [ ] Website auf `tennys.app`: Domain in Vercel, DNS bei Strato umstellen (Runbook 1b). Code und Store-URLs zeigen schon auf `tennys.app`. 15 min + DNS-Wartezeit
 - [x] Prod-Deployment `vibrant-bullfrog-303` angelegt, EAS-Umgebungen production/preview gesetzt (PR #15)
 - [x] Convex Prod: alle Env-Variablen gesetzt außer `MIN_APP_VERSION` (optional, ohne Wert kein Zwangs-Update) (geprüft 2026-12-12)
 - [x] Vercel `CONVEX_DEPLOY_KEY`: Production deployt nach `vibrant-bullfrog-303`, Preview nach `tough-bulldog-304` (aus den Build-Logs, 2026-12-12)

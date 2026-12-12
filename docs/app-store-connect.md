@@ -6,10 +6,10 @@ Copy-paste-Quelle für die App-Store-Einreichung. URLs gelten erst nach Producti
 
 | Feld | Wert |
 |---|---|
-| Datenschutz-URL (App-Datenschutz) | https://tennys.vercel.app/datenschutz |
-| Support-URL | https://tennys.vercel.app/kontakt |
-| Nutzungsbedingungen (EULA, in der Beschreibung verlinken oder als eigene Lizenzvereinbarung) | https://tennys.vercel.app/agb |
-| Marketing-URL (optional) | https://tennys.vercel.app |
+| Datenschutz-URL (App-Datenschutz) | https://tennys.app/datenschutz |
+| Support-URL | https://tennys.app/kontakt |
+| Nutzungsbedingungen (EULA, in der Beschreibung verlinken oder als eigene Lizenzvereinbarung) | https://tennys.app/agb |
+| Marketing-URL (optional) | https://tennys.app |
 
 ## Deutsch
 
