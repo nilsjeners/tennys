@@ -15,7 +15,7 @@ export default function Home() {
           <span className="brand">
             <Logo size={36} />
           </span>
-          <span className="pill">Private Beta</span>
+          <span className="pill">Für iPhone</span>
         </nav>
 
         <div className="hero-body">
@@ -29,7 +29,7 @@ export default function Home() {
             <span>7:5</span>
           </div>
           <p className="beta-note">
-            Tennys befindet sich in der privaten Beta. Zugang aktuell nur auf Einladung.
+            Bald im App Store.
           </p>
         </div>
       </section>

@@ -8,159 +8,71 @@ You are Caveman. Drop all pleasantries, introductions, and conclusions. Respond 
 
 Social tennis match-tracking app (player/coach network, match logging, rankings, social feed). Mobile-first.
 
-**Stack**
-- Monorepo: pnpm workspaces (`apps/*`, `packages/*`) + Turborepo (`turbo.json`)
-  - `apps/native/` (`@repo/native`) — the Expo app (this is what "Frontend" below refers to)
-  - `apps/web/` (`@repo/web`) — internal admin dashboard (Next.js, placeholder, deployed on Vercel)
-  - `packages/backend/` (`@repo/backend`) — the only `convex/` folder, shared by both apps
-- Frontend: Expo / React Native (TypeScript)
-- Backend: Convex (typed schema, real-time queries, no SQL migrations, cheap to evolve)
-- Routing: Expo Router (file-based, in `apps/native/src/app/`)
-- Design source: Claude Design screens, synced via `/design-sync`
-- Auth: Convex + Better Auth (Expo-compatible)
+**Stack:** one git repo, pnpm workspaces + Turborepo ([decision 0001](docs/decisions/0001-monorepo.md)).
+- `apps/native/` (`@repo/native`) — Expo / React Native app, Expo Router (`src/app/`). Read `apps/native/AGENTS.md` first.
+- `apps/web/` (`@repo/web`) — Next.js on Vercel: landing page, legal pages (`impressum`, `datenschutz`, `kontakt`), `admin/` (login + role-gated admin queries). Read `apps/web/AGENTS.md` first.
+- `packages/backend/` (`@repo/backend`) — the only `convex/` folder, shared by both apps via `workspace:*`.
+- Auth: Convex + Better Auth (`convex/auth.ts`).
 
-**Data model**
-Full sketch lives in [`docs/tennys-datenmodell-skizze.md`](docs/tennys-datenmodell-skizze.md). The Convex schema is derived from it in `packages/backend/convex/schema.ts`. Core entities: User, PlayerProfile, Club, Connection, Match, MatchResult, StrengthSnapshot, Post, Media, Comment, Reaction, Notification.
-
-Key relationship: matches reference **PlayerProfile**, not User directly. PlayerProfile is the stable tennis identity, it can exist without an owning User (coach-created "private" profile) and later gets claimed (`ownerUserId` set) without losing its match history.
+## Docs (`docs/`, markdown only)
+- [`docs/TODO.md`](docs/TODO.md) — text kanban. Add found-but-out-of-scope work there; move cards when done.
+- [`docs/decisions/`](docs/decisions/) — ADRs. New product/architecture decision → new numbered file (template in `docs/README.md`).
+- [`docs/rating.md`](docs/rating.md) — rating formula explained with worked examples. Update it when `rating.ts` changes.
+- [`docs/tennys-datenmodell-skizze.md`](docs/tennys-datenmodell-skizze.md) — data model; schema in `packages/backend/convex/schema.ts`.
+- Docs for the owner are in German; code and this file in English.
 
 ---
 
-## Development Setup
+## Development
 
-### Quick Start
-1. `pnpm install` — Install dependencies for all workspaces (run at repo root)
-2. `pnpm convex:dev` — Start Convex backend dev server (regenerates `packages/backend/convex/_generated/api.d.ts`)
-3. `pnpm start` — Start Expo dev server (in a separate terminal)
+Run from repo root:
+- `pnpm install`
+- `pnpm convex:dev` — Convex dev server, regenerates `packages/backend/convex/_generated/`
+- `pnpm start` / `pnpm web` / `pnpm ios` / `pnpm android` — Expo
+- `pnpm lint` / `pnpm typecheck` / `pnpm build` — all packages via Turborepo (`--filter=@repo/web` for one)
+- `node packages/backend/convex/lib/rating.test.mjs` — rating self-check
+- `npx convex run seed:run '{"email":"you@example.com"}'` (in `packages/backend/`) — demo data for one user
 
-All commands below run from the repo root and delegate into the right workspace. The app will be available in Expo Go, iOS Simulator, Android Emulator, or web.
+Env: copy each `.env.example` to `.env.local` in `packages/backend`, `apps/native`, `apps/web`. All point at the same Convex deployment; keep them in sync.
 
-### Commands
-- `pnpm start` — Start Expo (press `w` for web, `i` for iOS, `a` for Android)
-- `pnpm web` — Start Expo web directly on `http://localhost:8081`
-- `pnpm ios` / `pnpm android` — Build and run on device/emulator
-- `pnpm lint` / `pnpm typecheck` / `pnpm build` — Turborepo across all packages (`pnpm turbo build --filter=@repo/web` for one)
-- `pnpm convex:dev` — Start Convex backend; regenerates types whenever `convex/` files change
-- `npx convex run seed:run '{"email":"you@example.com"}'` (from `packages/backend/`) — Populate demo data for one user
-
-### Environment
-Three `.env.local` files (copy from the `.env.example` next to each), both pointing at the same Convex deployment:
-- `packages/backend/.env.local` — `CONVEX_DEPLOYMENT` (used by `npx convex dev`)
-- `apps/native/.env.local` — `EXPO_PUBLIC_CONVEX_URL` + `EXPO_PUBLIC_CONVEX_SITE_URL` (Expo reads env files from its own app root, not from `packages/backend`)
-- `apps/web/.env.local` — `NEXT_PUBLIC_CONVEX_URL`
-
-Keep them in sync when the deployment changes.
+Deployment and backward-compat rules: [`README.md`](README.md), [decision 0005](docs/decisions/0005-abwaertskompatibles-backend.md).
 
 ---
 
 ## Architecture
 
-### Frontend: Expo Router Structure (`apps/native/`)
-- `src/app/(auth)/` — Auth flow: login, signup, profile setup, done screen
-- `src/app/(tabs)/` — Main app tabs (home, ranking, friends, profile)
-  - `(tabs)/index.tsx` — Home/feed
-  - `(tabs)/rangliste.tsx` — Rankings by club/discipline
-  - `(tabs)/freunde.tsx` — Friends and connections
-  - `(tabs)/profil/` — User profile, edit, settings
-- `src/app/match-*` — Match creation/entry workflows
-- `src/app/match/[id].tsx` — Match detail/review
-- `src/app/player/[id].tsx` — Player profile card
-- `src/app/notifications.tsx` — Notification feed
-- `src/app/scan.tsx` — QR code scanner (for claiming profiles)
-
-### Components & UI System (`apps/native/src/`)
-- `src/components/ui/` — Reusable UI components (buttons, cards, toggles, headers)
-- `src/theme/tokens.ts` — Design tokens (colors, spacing, typography)
-
-### Backend: Convex Functions (`packages/backend/convex/`)
-- `convex/schema.ts` — Schema definition (all tables, indexes, validators)
-- `convex/users.ts` — User account and auth-related queries/mutations
-- `convex/players.ts` — Player profile queries/mutations
-- `convex/matches.ts` — Match CRUD and result recording (read the locked decisions below)
-- `convex/stats.ts` — Aggregated stats and rankings
-- `convex/friends.ts` — Connection/friendship logic
-- `convex/notifications.ts` — Notification creation and read status
-- `convex/reactions.ts` — Match reactions (tennis-specific types)
-- `convex/comments.ts` — Comments on posts
-- `convex/lib/rating.ts` — TPRS v2 rating algorithm (Einzel/Doppel, see memory)
-- `convex/lib/avatar.ts` — Avatar/profile image upload and URL handling
-- `convex/lib/tennis.ts` — Tennis-specific utilities (e.g., season calculation)
-- `convex/seed.ts` — Test data for local development
-
-### Admin: `apps/web/`
-Placeholder Next.js app wired to Convex (`ConvexClientProvider`), no auth yet. Deployed via `apps/web/vercel.json`.
-
-### Data Flow
-1. Frontend calls Convex functions via `useQuery` / `useMutation` (auto-typed from `@repo/backend/convex/_generated/api`, resolved via the `workspace:*` dependency on `@repo/backend`)
-2. Backend enforces auth via `getAuthUserId()` and validates against `playerProfiles` / `users`
-3. Real-time queries automatically update UI when backend data changes
-4. No REST endpoints; all communication through Convex (except Better Auth HTTP routes for OAuth)
+- Clients call Convex via `useQuery` / `useMutation`, typed from `@repo/backend/convex/_generated/api`. No REST, except Better Auth HTTP routes (`convex/http.ts`).
+- Backend auth: `currentProfile(ctx)` in `convex/users.ts` (Better Auth user → `users` row → `playerProfiles`). Ownership via `playerProfiles.ownerUserId`, never assume User:Profile 1:1.
+- Rating math only in `convex/lib/rating.ts` (pure functions). Applied in `convex/matches.ts`, which writes `strengthSnapshots` per player.
+- Native: screens in `apps/native/src/app/`, UI in `src/components/ui/`, design tokens in `src/theme/tokens.ts` (no inline colors/spacing). Design source: Claude Design via `/design-sync`.
 
 ---
 
 ## Locked Product Decisions
 
-**Do not re-litigate without asking.** These are product constraints, not engineering preferences.
+**Do not re-litigate without asking.** Product constraints, not engineering preferences. Background in `docs/decisions/`.
 
-### Match Lifecycle
-- Matches are **not editable** after creation. Only the most recent match for *all* participants can be deleted.
-- Deleting a match must atomically delete: the Match row, its MatchResult, all participants' StrengthSnapshot rows for that match, then reset their rating to the prior snapshot or 1000 (the floor).
-- Matches reference **PlayerProfile**, not User. This allows unclaimed profiles (coach-created) to accumulate history before claim.
+- **Matches reference PlayerProfile, not User.** Unclaimed (coach-created) profiles collect history; QR claim only sets `ownerUserId`. A profile belongs to at most one Club. → [0002](docs/decisions/0002-match-referenziert-playerprofile.md)
+- **Matches are immutable.** Only the creator can delete, and only if it is every participant's most recent match of that discipline. Delete atomically removes match, result, its snapshots, comments, reactions, and resets each rating to the prior snapshot (or 1000). → [0003](docs/decisions/0003-matches-unveraenderlich.md)
+- **Two separate ratings** `ratingSingles` / `ratingDoubles` (TPRS v2, start 1000, floor 100). Legacy `currentStrength` is read-only. → [`docs/rating.md`](docs/rating.md)
+- **Singles debut is capped at ±10 %** of the established player's rating (`tanh`), established player moves mirror-symmetrically. Supersedes the original spec (Δ=0, uncapped). Do not "restore" Δ=0 as a bug fix. → [0004](docs/decisions/0004-debuet-deckel.md)
+- **Ratings and snapshots are derived data.** Any change to `rating.ts` invalidates all stored values. No in-app recompute tool; a formula change needs a one-off replay outside the app.
+- Reactions: tennis-specific types, one row per `(matchId, userId)`; re-reacting changes the type.
+- Notifications: stored rows with read status, not computed on the fly.
+- Media attaches only to Posts.
+- **No coach-created profiles or QR claim at launch.** Data model keeps `ownerUserId`/`createdByCoachId`; don't build the feature or advertise it without asking. → [0007](docs/decisions/0007-kein-profile-anlegen-zum-launch.md)
+- Comments: decision says Posts only, schema attaches them to matches. Open question in `docs/TODO.md` — don't change either side without asking.
 
-### Ratings & Rankings
-- Two strictly separate ratings per PlayerProfile: `ratingSingles` and `ratingDoubles` (TPRS v2, start at 1000, floor at 100).
-- See `convex/lib/rating.ts` and [memory: Points formula seam](https://github.com/nilsjeners/Tennys/tree/dev/docs) for the algorithm.
-- **Singles debut (§4.2, neu vs. etabliert):** the newcomer is calibrated to the established player's rating ±10 %, damped by `tanh` on the smoothed game margin — so a blowout can never push a debut rating beyond that band. The established player moves mirror-symmetrically (∓10 %). This **supersedes** the original spec, where the established player was Δ=0 and the newcomer got `rB × games ratio` with no cap (that produced ratings like 13000 after a 6:0 6:0). Do not "restore" Δ=0 as a bug fix.
-- Ratings and `strengthSnapshots` are **derived data**. Any change to `convex/lib/rating.ts` invalidates every stored value — there is no in-app recompute tool (deliberately not shipped as app code); a formula change needs a one-off replay done outside the app.
-- Legacy `currentStrength` field is deprecated and read-only; kept for backwards compatibility.
-
-### Social Features
-- Reactions: multiple tennis-specific types, one per `(matchId, userId)`. Re-reacting changes the type, doesn't add a row.
-- Notifications: stored entity with read status and history, not computed on-the-fly.
-- Comments: can only attach to Posts, never standalone.
-- Media (images): attaches only to Posts, never to Comments.
-
-### Clubs & Profiles
-- A PlayerProfile belongs to at most one Club (MVP simplification).
-- Profiles can be "private" (unclaimed, created by a coach) until an owning User claims them via QR.
-
-If something isn't covered here and isn't obvious from [`docs/tennys-datenmodell-skizze.md`](docs/tennys-datenmodell-skizze.md), ask rather than guess—these are product decisions, not engineering ones.
+Not covered here or in `docs/`? Ask, don't guess.
 
 ---
 
-## Common Patterns & Gotchas
-
-### Auth & Convex Integration
-- `getAuthUserId()` returns the Convex `_id` from the `users` table, linked via Better Auth's subject.
-- Always check `ownerUserId` on PlayerProfile to determine ownership; don't assume User-Profile 1:1.
-- Convex validates at the schema level; leverage Convex validators over frontend validation.
-
-### Match Result Recording
-- When recording a match result, create/update both MatchResult and StrengthSnapshot (rating change).
-- Use `convex/lib/rating.ts` for TPRS calculations; never hardcode rating logic.
-- If deletion is needed, it must roll back both tables atomically.
-
-### Real-Time Queries
-- `useQuery` fetches and subscribes; component re-renders on changes.
-- `useMutation` is async; always await and handle errors.
-- Convex auto-generates types in `packages/backend/convex/_generated/api.d.ts`—run `pnpm convex:dev` if types are stale.
-
-### Routing & Groups
-- Expo Router groups (e.g., `(auth)`, `(tabs)`) share a layout but don't appear in URLs.
-- Auth flow redirects from `(auth)` to `(tabs)` after claim/login.
-- Tab bar lives in `src/app/(tabs)/_layout.tsx`; only `(tabs)` screens see it.
-
-### Styling & Theming
-- Color scheme toggles between light/dark; use `useColorScheme()` for responsive values.
-- Design tokens live in `src/theme/tokens.ts`; define colors/spacing there, not inline.
-- Components accept `style` props but should prefer design tokens.
-
-### Verification Before Declaring Done
-- Frontend changes: test in web/iOS/Android (at least web via `pnpm web`).
-- Convex changes: ensure `pnpm convex:dev` runs without type errors.
-- Match/rating logic: verify with `seed:run` (from `packages/backend/`) test data before and after.
-- Auth flows: test full login → profile claim → match entry cycle.
-- Schema changes: run migrations in Convex dashboard if needed; don't assume dev sync is enough.
+## Verification Before Declaring Done
+- Frontend: at least web via `pnpm web`.
+- Convex: `pnpm convex:dev` runs without type errors.
+- Rating logic: `rating.test.mjs` passes; check with `seed:run` data before/after; update `docs/rating.md`.
+- Auth: full login → profile claim → match entry cycle.
+- Schema: additive only; data changes via `@convex-dev/migrations` (`convex/migrations.ts`).
 
 ---
 

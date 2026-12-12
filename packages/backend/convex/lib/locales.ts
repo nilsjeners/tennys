@@ -27,6 +27,24 @@ export function interpolate(template: string, vars?: Record<string, string | num
 const de = {
   // ── common ────────────────────────────────────────────────────────────────
   "common.cancel": "Abbrechen",
+  "moderation.report": "Melden",
+  "moderation.reportTitle": "Warum meldest du das?",
+  "moderation.reason.spam": "Spam",
+  "moderation.reason.abuse": "Beleidigung oder Belästigung",
+  "moderation.reason.inappropriate": "Unangemessener Inhalt",
+  "moderation.reported": "Danke! Wir prüfen die Meldung innerhalb von 24 Stunden.",
+  "moderation.reportFailed": "Meldung konnte nicht gesendet werden.",
+  "moderation.block": "{name} blockieren",
+  "moderation.blockTitle": "{name} blockieren?",
+  "moderation.blockBody": "Ihr seid dann keine Freunde mehr, könnt euch keine Anfragen schicken und seht keine Kommentare und Benachrichtigungen mehr voneinander. Gemeinsame Matches bleiben bestehen.",
+  "moderation.blockConfirm": "Blockieren",
+  "moderation.blocked": "{name} ist blockiert.",
+  "moderation.blockFailed": "Blockieren fehlgeschlagen.",
+  "moderation.unblock": "Blockierung aufheben",
+  "moderation.unblocked": "Blockierung aufgehoben.",
+  "moderation.blockedList": "Blockierte Nutzer:innen",
+  "moderation.blockedEmpty": "Du hast niemanden blockiert.",
+  "moderation.commentTitle": "Kommentar von {name}",
   "common.save": "Speichern",
   "common.ok": "OK",
   "common.you": "Du",
@@ -85,7 +103,22 @@ const de = {
   "auth.login.email": "E-Mail",
   "auth.login.password": "Passwort",
   "auth.login.forgot": "Passwort vergessen?",
-  "auth.login.forgotSoon": "Passwort-Zurücksetzen per E-Mail folgt in Kürze.",
+  "auth.forgot.title": "Passwort vergessen",
+  "auth.forgot.subtitle": "Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link zum Zurücksetzen.",
+  "auth.forgot.submit": "Link senden",
+  "auth.forgot.sent": "Wenn es ein Konto mit dieser Adresse gibt, ist die E-Mail unterwegs. Schau auch im Spam-Ordner nach.",
+  "auth.forgot.failed": "E-Mail konnte nicht gesendet werden. Bitte versuche es später erneut.",
+  "auth.reset.title": "Neues Passwort",
+  "auth.reset.subtitle": "Wähle ein neues Passwort mit mindestens 8 Zeichen.",
+  "auth.reset.submit": "Passwort speichern",
+  "auth.reset.done": "Passwort geändert. Du kannst dich jetzt anmelden.",
+  "auth.reset.invalid": "Der Link ist abgelaufen oder ungültig. Fordere einen neuen an.",
+  "auth.reset.failed": "Passwort konnte nicht geändert werden.",
+  "settings.password.current": "Aktuelles Passwort",
+  "settings.password.new": "Neues Passwort",
+  "settings.password.save": "Passwort ändern",
+  "settings.password.done": "Passwort geändert.",
+  "settings.password.failed": "Passwort konnte nicht geändert werden. Stimmt das aktuelle Passwort?",
   "auth.login.failed": "Anmeldung fehlgeschlagen. Bitte versuche es erneut.",
 
   // ── signup ────────────────────────────────────────────────────────────────
@@ -133,6 +166,7 @@ const de = {
   "friends.accept": "Annehmen",
   "friends.request": "Anfragen",
   "friends.nowFriends": "Ihr seid jetzt Freunde!",
+  "friends.requestSent": "Anfrage gesendet.",
   "friends.requestFailed": "Anfrage konnte nicht gesendet werden.",
   "friends.acceptFailed": "Konnte die Anfrage nicht annehmen.",
   "friends.declineFailed": "Konnte die Anfrage nicht ablehnen.",
@@ -310,6 +344,7 @@ const de = {
   "error.USER_NOT_FOUND": "E-Mail oder Passwort ist falsch.",
   "error.EMAIL_NOT_VERIFIED": "Bitte bestätige zuerst deine E-Mail-Adresse.",
   "error.FAILED_TO_CREATE_USER": "Konto konnte nicht erstellt werden. Bitte versuche es erneut.",
+  "error.INVALID_TOKEN": "Der Link ist abgelaufen oder ungültig. Fordere einen neuen an.",
   "error.network": "Keine Verbindung zum Server. Bitte prüfe deine Internetverbindung und versuche es erneut.",
   "error.rateLimit": "Zu viele Versuche. Bitte warte einen Moment und versuche es erneut.",
   "error.server": "Der Server ist gerade nicht erreichbar. Bitte versuche es später erneut.",
@@ -319,14 +354,14 @@ const de = {
   "update.body": "Diese Version von Tennys wird nicht mehr unterstützt. Bitte aktualisiere die App im App Store bzw. bei Google Play.",
 
   // ── legal: terms ──────────────────────────────────────────────────────────
-  "legal.updated": "Stand: 29. Oktober 2026",
+  "legal.updated": "Stand: 11. Dezember 2026",
   "legal.terms.title": "Nutzungsbedingungen",
   "legal.terms.scope.title": "Geltungsbereich",
   "legal.terms.scope.body":
     'Diese Nutzungsbedingungen regeln die Nutzung der App tennys ("tennys", "wir", "uns") durch registrierte und nicht registrierte Nutzer:innen. tennys wird betrieben von der Jeners Consulting GmbH. Mit der Erstellung eines Kontos oder der Nutzung der App erklärst du dich mit diesen Bedingungen einverstanden.',
   "legal.terms.usage.title": "Nutzung der App",
   "legal.terms.usage.body":
-    "tennys dient der Erfassung und Verwaltung von Tennisspielen, dem Aufbau eines Spieler:innen-Netzwerks sowie der Darstellung von Ranglisten und Spielstatistiken. Du verpflichtest dich, die App nur für diese Zwecke und im Einklang mit geltendem Recht zu nutzen. Eingegebene Spielergebnisse und Profildaten müssen wahrheitsgemäß sein. Missbrauch, insbesondere die Erstellung falscher Profile oder manipulierte Spielergebnisse, kann zur Sperrung des Kontos führen.",
+    "tennys dient der Erfassung und Verwaltung von Tennisspielen, dem Aufbau eines Spieler:innen-Netzwerks sowie der Darstellung von Ranglisten und Spielstatistiken. Du verpflichtest dich, die App nur für diese Zwecke und im Einklang mit geltendem Recht zu nutzen. Eingegebene Spielergebnisse und Profildaten müssen wahrheitsgemäß sein. Missbrauch, insbesondere die Erstellung falscher Profile oder manipulierte Spielergebnisse, kann zur Sperrung des Kontos führen. Für anstößige, beleidigende, belästigende oder diskriminierende Inhalte und für missbräuchliches Verhalten gegenüber anderen Nutzer:innen gilt null Toleranz: Solche Inhalte werden entfernt, verantwortliche Konten können ohne Vorwarnung gesperrt werden. Du kannst Inhalte und Profile in der App melden und andere Nutzer:innen blockieren; wir prüfen jede Meldung innerhalb von 24 Stunden.",
   "legal.terms.liability.title": "Haftung",
   "legal.terms.liability.body":
     'Die App wird "wie besehen" bereitgestellt. Jeners Consulting GmbH übernimmt keine Gewähr für die ununterbrochene Verfügbarkeit der App, die Richtigkeit berechneter Ranglisten und Bewertungen oder für Inhalte, die von Nutzer:innen eingestellt werden. Eine Haftung für mittelbare Schäden oder entgangenen Gewinn ist, soweit gesetzlich zulässig, ausgeschlossen.',
@@ -344,7 +379,7 @@ const de = {
     "Verantwortlich für die Verarbeitung deiner personenbezogenen Daten im Sinne der DSGVO ist Jeners Consulting GmbH, Spitzwegstr. 10, 42579 Heiligenhaus. Bei Fragen zum Datenschutz erreichst du uns unter hallo@tennys.app.",
   "legal.privacy.data.title": "Erhobene Daten",
   "legal.privacy.data.body":
-    "Wir verarbeiten: Kontodaten (E-Mail-Adresse, Anmeldeart, bei Anmeldung mit Apple oder Google die von dort übermittelte Kennung), Profildaten (Anzeigename, Benutzername, Geschlecht, Spielhand, Spielstärke, Stadt, Profilbild, Verein), Spieldaten (Ergebnisse, Mit- und Gegenspieler:innen, Zeitpunkt, berechnete Wertungen), soziale Inhalte (Freundschaften, Beiträge, Kommentare, Reaktionen) sowie technische Daten (Push-Token deines Geräts, Spracheinstellung, Zeitpunkt der letzten Nutzung). Wir nutzen keine Werbe- oder Analyse-Tracker und verkaufen keine Daten.",
+    "Wir verarbeiten: Kontodaten (E-Mail-Adresse, Anmeldeart, bei Anmeldung mit Apple oder Google die von dort übermittelte Kennung), Profildaten (Anzeigename, Benutzername, Geschlecht, Spielhand, Spielstärke, Stadt, Profilbild, Verein), Spieldaten (Ergebnisse, Mit- und Gegenspieler:innen, Zeitpunkt, berechnete Wertungen), soziale Inhalte (Freundschaften, Beiträge, Kommentare, Reaktionen), Moderationsdaten (deine Meldungen und Blockierungen sowie Meldungen zu deinen Inhalten) sowie technische Daten (Push-Token deines Geräts, Spracheinstellung, Zeitpunkt der letzten Nutzung). Wir nutzen keine Werbe- oder Analyse-Tracker und verkaufen keine Daten.",
   "legal.privacy.purpose.title": "Zweck der Verarbeitung",
   "legal.privacy.purpose.body":
     "Deine Daten werden verarbeitet, um die App bereitzustellen und zu betreiben, dein Profil und deine Spielhistorie darzustellen, Ranglisten und Bewertungen zu berechnen, dich mit anderen Nutzer:innen zu vernetzen sowie um dich über relevante Aktivitäten (z. B. Freundschaftsanfragen, Kommentare) zu benachrichtigen. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO) sowie, soweit erforderlich, deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
@@ -353,7 +388,7 @@ const de = {
     "Die App fragt nur bei Bedarf nach Zugriff: Kamera zum Scannen von QR-Codes (Bilder werden nicht gespeichert), Fotos zum Setzen eines Profilbilds (nur das ausgewählte Bild wird hochgeladen) und Mitteilungen für Push-Benachrichtigungen. Du kannst jede Berechtigung jederzeit in den Systemeinstellungen widerrufen.",
   "legal.privacy.recipients.title": "Dienstleister und Übermittlung in Drittländer",
   "legal.privacy.recipients.body":
-    "Wir setzen folgende Auftragsverarbeiter ein: Convex, Inc. (USA) für Datenbank und Server, 650 Industries, Inc. / Expo (USA) für Push-Benachrichtigungen und App-Updates, Vercel Inc. (USA) für das Hosting der Website. Push-Nachrichten werden über Apple (APNs) bzw. Google (FCM) zugestellt. Meldest du dich mit Apple oder Google an, gelten zusätzlich deren Datenschutzbestimmungen. Übermittlungen in die USA erfolgen auf Grundlage des EU-US Data Privacy Framework bzw. der EU-Standardvertragsklauseln.",
+    "Wir setzen folgende Auftragsverarbeiter ein: Convex, Inc. (USA) für Datenbank und Server, 650 Industries, Inc. / Expo (USA) für Push-Benachrichtigungen und App-Updates, Vercel Inc. (USA) für das Hosting der Website, Resend, Inc. (USA) für den Versand von E-Mails zum Zurücksetzen des Passworts. Push-Nachrichten werden über Apple (APNs) bzw. Google (FCM) zugestellt. Meldest du dich mit Apple oder Google an, gelten zusätzlich deren Datenschutzbestimmungen. Übermittlungen in die USA erfolgen auf Grundlage des EU-US Data Privacy Framework bzw. der EU-Standardvertragsklauseln.",
   "legal.privacy.rights.title": "Speicherdauer und deine Rechte",
   "legal.privacy.rights.body":
     "Wir speichern deine Daten, solange dein Konto besteht. Du kannst dein Konto jederzeit in der App unter Profil → Einstellungen löschen; dein Profil wird dann gelöscht bzw. anonymisiert (\"Gelöschter Spieler\"), damit gemeinsame Spiele anderer Nutzer:innen erhalten bleiben. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde, z. B. der LDI NRW.",
@@ -367,6 +402,24 @@ export type TranslationKey = keyof typeof de;
 const en: Record<TranslationKey, string> = {
   // ── common ────────────────────────────────────────────────────────────────
   "common.cancel": "Cancel",
+  "moderation.report": "Report",
+  "moderation.reportTitle": "Why are you reporting this?",
+  "moderation.reason.spam": "Spam",
+  "moderation.reason.abuse": "Harassment or abuse",
+  "moderation.reason.inappropriate": "Inappropriate content",
+  "moderation.reported": "Thanks! We review every report within 24 hours.",
+  "moderation.reportFailed": "Couldn't send the report.",
+  "moderation.block": "Block {name}",
+  "moderation.blockTitle": "Block {name}?",
+  "moderation.blockBody": "You will no longer be friends, can't send each other requests, and won't see each other's comments or notifications. Shared matches stay as they are.",
+  "moderation.blockConfirm": "Block",
+  "moderation.blocked": "{name} is blocked.",
+  "moderation.blockFailed": "Couldn't block.",
+  "moderation.unblock": "Unblock",
+  "moderation.unblocked": "Unblocked.",
+  "moderation.blockedList": "Blocked users",
+  "moderation.blockedEmpty": "You haven't blocked anyone.",
+  "moderation.commentTitle": "Comment by {name}",
   "common.save": "Save",
   "common.ok": "OK",
   "common.you": "You",
@@ -424,7 +477,22 @@ const en: Record<TranslationKey, string> = {
   "auth.login.email": "Email",
   "auth.login.password": "Password",
   "auth.login.forgot": "Forgot your password?",
-  "auth.login.forgotSoon": "Password reset by email is coming soon.",
+  "auth.forgot.title": "Forgot password",
+  "auth.forgot.subtitle": "Enter your email address and we'll send you a link to reset your password.",
+  "auth.forgot.submit": "Send link",
+  "auth.forgot.sent": "If an account exists for this address, the email is on its way. Check your spam folder too.",
+  "auth.forgot.failed": "Couldn't send the email. Please try again later.",
+  "auth.reset.title": "New password",
+  "auth.reset.subtitle": "Choose a new password with at least 8 characters.",
+  "auth.reset.submit": "Save password",
+  "auth.reset.done": "Password changed. You can sign in now.",
+  "auth.reset.invalid": "This link has expired or is invalid. Please request a new one.",
+  "auth.reset.failed": "Couldn't change the password.",
+  "settings.password.current": "Current password",
+  "settings.password.new": "New password",
+  "settings.password.save": "Change password",
+  "settings.password.done": "Password changed.",
+  "settings.password.failed": "Couldn't change the password. Is the current password correct?",
   "auth.login.failed": "Sign-in failed. Please try again.",
 
   // ── signup ────────────────────────────────────────────────────────────────
@@ -472,6 +540,7 @@ const en: Record<TranslationKey, string> = {
   "friends.accept": "Accept",
   "friends.request": "Add",
   "friends.nowFriends": "You're friends now!",
+  "friends.requestSent": "Request sent.",
   "friends.requestFailed": "Couldn't send the request.",
   "friends.acceptFailed": "Couldn't accept the request.",
   "friends.declineFailed": "Couldn't decline the request.",
@@ -649,6 +718,7 @@ const en: Record<TranslationKey, string> = {
   "error.USER_NOT_FOUND": "Email or password is incorrect.",
   "error.EMAIL_NOT_VERIFIED": "Please confirm your email address first.",
   "error.FAILED_TO_CREATE_USER": "Couldn't create your account. Please try again.",
+  "error.INVALID_TOKEN": "This link has expired or is invalid. Please request a new one.",
   "error.network": "No connection to the server. Please check your internet connection and try again.",
   "error.rateLimit": "Too many attempts. Please wait a moment and try again.",
   "error.server": "The server is unavailable right now. Please try again later.",
@@ -660,14 +730,14 @@ const en: Record<TranslationKey, string> = {
   // ── legal: terms ──────────────────────────────────────────────────────────
   // NOTE: English legal copy is a translation of the binding German original
   // and has not been reviewed by counsel. Have a lawyer review before shipping.
-  "legal.updated": "Last updated: 29 October 2026",
+  "legal.updated": "Last updated: 11 December 2026",
   "legal.terms.title": "Terms of Use",
   "legal.terms.scope.title": "Scope",
   "legal.terms.scope.body":
     'These Terms of Use govern the use of the tennys app ("tennys", "we", "us") by registered and unregistered users. tennys is operated by Jeners Consulting GmbH. By creating an account or using the app you agree to these terms.',
   "legal.terms.usage.title": "Using the app",
   "legal.terms.usage.body":
-    "tennys is for recording and managing tennis matches, building a network of players, and displaying rankings and match statistics. You agree to use the app only for these purposes and in accordance with applicable law. Match results and profile data you enter must be truthful. Misuse — in particular creating false profiles or manipulating match results — may lead to suspension of your account.",
+    "tennys is for recording and managing tennis matches, building a network of players, and displaying rankings and match statistics. You agree to use the app only for these purposes and in accordance with applicable law. Match results and profile data you enter must be truthful. Misuse — in particular creating false profiles or manipulating match results — may lead to suspension of your account. There is zero tolerance for objectionable, offensive, harassing or discriminatory content and for abusive behaviour towards other users: such content is removed and responsible accounts may be suspended without notice. You can report content and profiles in the app and block other users; we review every report within 24 hours.",
   "legal.terms.liability.title": "Liability",
   "legal.terms.liability.body":
     'The app is provided "as is". Jeners Consulting GmbH gives no warranty for uninterrupted availability of the app, for the accuracy of calculated rankings and ratings, or for content submitted by users. Liability for indirect damages or lost profit is excluded to the extent permitted by law.',
@@ -685,7 +755,7 @@ const en: Record<TranslationKey, string> = {
     "The controller for the processing of your personal data within the meaning of the GDPR is Jeners Consulting GmbH, Spitzwegstr. 10, 42579 Heiligenhaus, Germany. For privacy questions you can reach us at hallo@tennys.app.",
   "legal.privacy.data.title": "Data we collect",
   "legal.privacy.data.body":
-    "We process: account data (email address, sign-in method and, when signing in with Apple or Google, the identifier they provide), profile data (display name, username, gender, playing hand, skill level, city, profile picture, club), match data (results, partners and opponents, timestamps, calculated ratings), social content (friendships, posts, comments, reactions) and technical data (your device's push token, language setting, time of last use). We use no advertising or analytics trackers and do not sell data.",
+    "We process: account data (email address, sign-in method and, when signing in with Apple or Google, the identifier they provide), profile data (display name, username, gender, playing hand, skill level, city, profile picture, club), match data (results, partners and opponents, timestamps, calculated ratings), social content (friendships, posts, comments, reactions), moderation data (your reports and blocks, and reports about your content) and technical data (your device's push token, language setting, time of last use). We use no advertising or analytics trackers and do not sell data.",
   "legal.privacy.purpose.title": "Purpose of processing",
   "legal.privacy.purpose.body":
     "Your data is processed to provide and operate the app, display your profile and match history, calculate rankings and ratings, connect you with other users, and notify you about relevant activity (e.g. friend requests, comments). The legal basis is performance of the user contract (Art. 6(1)(b) GDPR) and, where required, your consent (Art. 6(1)(a) GDPR).",
@@ -694,7 +764,7 @@ const en: Record<TranslationKey, string> = {
     "The app only asks for access when needed: camera to scan QR codes (no images are stored), photos to set a profile picture (only the selected image is uploaded) and notifications for push messages. You can revoke any permission at any time in your system settings.",
   "legal.privacy.recipients.title": "Service providers and transfers outside the EU",
   "legal.privacy.recipients.body":
-    "We use the following processors: Convex, Inc. (USA) for database and servers, 650 Industries, Inc. / Expo (USA) for push notifications and app updates, Vercel Inc. (USA) for hosting the website. Push messages are delivered via Apple (APNs) or Google (FCM). If you sign in with Apple or Google, their privacy policies apply as well. Transfers to the USA are based on the EU-US Data Privacy Framework or the EU Standard Contractual Clauses.",
+    "We use the following processors: Convex, Inc. (USA) for database and servers, 650 Industries, Inc. / Expo (USA) for push notifications and app updates, Vercel Inc. (USA) for hosting the website, Resend, Inc. (USA) for sending password reset emails. Push messages are delivered via Apple (APNs) or Google (FCM). If you sign in with Apple or Google, their privacy policies apply as well. Transfers to the USA are based on the EU-US Data Privacy Framework or the EU Standard Contractual Clauses.",
   "legal.privacy.rights.title": "Retention and your rights",
   "legal.privacy.rights.body":
     "We store your data for as long as your account exists. You can delete your account at any time in the app under Profile → Settings; your profile is then deleted or anonymised (\"Deleted player\") so that shared matches of other users remain intact. You have the right to access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with a data protection supervisory authority, e.g. the LDI NRW.",
@@ -707,4 +777,5 @@ export const LOCALES: Record<LocaleCode, Record<string, string>> = { de, en };
 
 // Privacy policy section keys in display order (`legal.privacy.<key>.title` /
 // `.body`). Shared by the app screen and the website's /datenschutz page.
+export const TERMS_SECTIONS = ["scope", "usage", "liability", "changes", "contact"] as const;
 export const PRIVACY_SECTIONS = ["controller", "data", "purpose", "permissions", "recipients", "rights", "contact"] as const;

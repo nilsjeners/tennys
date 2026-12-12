@@ -6,6 +6,7 @@ export function SiteFooter() {
       <span>© {new Date().getFullYear()} Tennys</span>
       <nav className="footer-links">
         <Link href="/kontakt">Kontakt &amp; Support</Link>
+        <Link href="/agb">Nutzungsbedingungen</Link>
         <Link href="/datenschutz">Datenschutz</Link>
         <Link href="/impressum">Impressum</Link>
       </nav>

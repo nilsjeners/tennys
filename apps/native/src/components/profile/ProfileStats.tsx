@@ -78,7 +78,7 @@ export function ProfileStats({
 
       <View style={{ backgroundColor: colors.white, paddingHorizontal: 20, paddingVertical: 14, ...cardShadow }}>
         <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.ink, marginBottom: 12 }}>{t('profile.activityTitle')}</Text>
-        <ActivityGrid weeks={activity?.weeks ?? []} locale={locale} todayTs={activity?.todayTs ?? Date.now()} />
+        <ActivityGrid weeks={activity?.weeks ?? []} locale={locale} todayTs={activity?.todayTs ?? 0} />
       </View>
 
       {afterActivity}

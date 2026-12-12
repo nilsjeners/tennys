@@ -32,4 +32,4 @@ Old app versions stay installed for months. Every backend change must keep them 
 - **Public functions are an API.** Don't rename them or change argument shapes incompatibly; add `fooV2` and keep `foo` until old versions are blocked.
 - **Forcing an update:** `npx convex env set MIN_APP_VERSION <version>` (compared to `version` in `apps/native/app.json`). Below it, the app shows a blocking update screen.
 
-See [`CLAUDE.md`](CLAUDE.md) for full architecture, commands, and product decisions.
+See [`CLAUDE.md`](CLAUDE.md) for architecture and product rules, [`docs/`](docs/) for decisions, the rating formula and the TODO list.
