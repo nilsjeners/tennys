@@ -33,9 +33,6 @@ Jedes Match fließt in deine Wertung ein. Einzel und Doppel werden getrennt gewe
 COMMUNITY
 Vernetze dich mit Spieler:innen, folge den Matches deiner Leute im Feed, reagiere und kommentiere.
 
-FÜR TRAINER:INNEN
-Lege Profile für deine Spieler:innen an und trag ihre Matches ein.
-
 FORTSCHRITT SICHTBAR MACHEN
 Deine Statistik zeigt Siege, Niederlagen und die Entwicklung deiner Wertung über die Saison.
 ```
@@ -61,9 +58,6 @@ Every match counts towards your rating. Singles and doubles are rated separately
 
 COMMUNITY
 Connect with players, follow your people's matches in the feed, react and comment.
-
-FOR COACHES
-Create profiles for your players and log their matches.
 
 SEE YOUR PROGRESS
 Your stats show wins, losses and how your rating develops over the season.

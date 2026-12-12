@@ -8,7 +8,7 @@ Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 - [ ] Doppel-Debüt: Neue Spieler starten fix mit 1000, ohne Kalibrierung wie im Einzel. Gewollt?
 
 ## Als Nächstes
-- [ ] **QR-Claim fehlt**: Coach-Profile können nicht per QR übernommen werden (nur im Datenmodell geplant, `claimToken` nicht im Schema). Der App-Store-Text verspricht es aber („Per QR-Code übernehmen sie ihr Profil später …“). Vor dem Einreichen bauen oder den Satz streichen (Guideline 2.3.1).
+- [ ] Nach dem Launch: Profile für andere anlegen (Trainer) + QR-Übernahme, siehe [0007](decisions/0007-kein-profile-anlegen-zum-launch.md).
 - [ ] Web: abgemeldet lassen sich Tab-Routen wie `/profil` direkt öffnen (leere Daten, keine Weiterleitung zu `/welcome`). Auth-Gate im `(tabs)`-Layout prüfen.
 
 ## In Arbeit

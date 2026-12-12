@@ -60,6 +60,7 @@ Deployment and backward-compat rules: [`README.md`](README.md), [decision 0005](
 - Reactions: tennis-specific types, one row per `(matchId, userId)`; re-reacting changes the type.
 - Notifications: stored rows with read status, not computed on the fly.
 - Media attaches only to Posts.
+- **No coach-created profiles or QR claim at launch.** Data model keeps `ownerUserId`/`createdByCoachId`; don't build the feature or advertise it without asking. → [0007](docs/decisions/0007-kein-profile-anlegen-zum-launch.md)
 - Comments: decision says Posts only, schema attaches them to matches. Open question in `docs/TODO.md` — don't change either side without asking.
 
 Not covered here or in `docs/`? Ask, don't guess.
