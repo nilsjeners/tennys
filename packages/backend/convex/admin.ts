@@ -1,36 +1,100 @@
 import { v } from "convex/values";
 import { query } from "./_generated/server";
 import { avatarUrl } from "./lib/avatar";
+import { START_RATING } from "./lib/rating";
+import { matchCard } from "./matches";
 import { requireAdmin } from "./users";
 
 // Admin dashboard queries (apps/web, pointed at this same deployment). Read-only.
 // Gated on the signed-in user's "admin" role, so the dashboard needs a real
 // Better Auth session for an admin account.
 
-// All app users joined with their tennis profile (displayName + avatar).
+// All app users joined with their tennis profile, for the admin user table.
+// Filtering, sorting and the 10-per-page paging happen in the browser.
+// ponytail: full scan of users + completed matches per call; fine at launch
+// size, move to an aggregate / paginated index when the table gets slow.
 export const listUsers = query({
   args: {},
   handler: async (ctx) => {
-    await requireAdmin(ctx);
-    const users = await ctx.db.query("users").collect();
+    if (!(await requireAdmin(ctx).catch(() => null))) return null;
+    const [users, matches] = await Promise.all([
+      ctx.db.query("users").collect(),
+      ctx.db.query("matches").withIndex("by_status", (q) => q.eq("status", "completed")).collect(),
+    ]);
+    const matchCount = new Map<string, number>();
+    for (const m of matches)
+      for (const id of [...m.team1PlayerIds, ...m.team2PlayerIds]) matchCount.set(id, (matchCount.get(id) ?? 0) + 1);
     return Promise.all(
       users.map(async (u) => {
+        // .first(): a user may own more than one profile (CLAUDE.md), the table shows one.
         const profile = await ctx.db
           .query("playerProfiles")
           .withIndex("by_owner", (q) => q.eq("ownerUserId", u._id))
-          .unique();
+          .first();
         return {
           id: u._id,
           email: u.email,
           roles: u.roles,
-          authProvider: u.authProvider,
           createdAt: u._creationTime,
           lastActiveAt: u.lastActiveAt ?? null,
           displayName: profile?.displayName ?? null,
           avatarUrl: await avatarUrl(ctx, profile?.avatarStorageId),
+          matchCount: profile ? matchCount.get(profile._id) ?? 0 : 0,
         };
       })
     );
+  },
+});
+
+// One user for the admin detail page: account, owned profiles with both
+// ratings, and the last 10 completed matches of each profile.
+export const userDetail = query({
+  args: { userId: v.id("users") },
+  handler: async (ctx, { userId }) => {
+    if (!(await requireAdmin(ctx).catch(() => null))) return null;
+    const user = await ctx.db.get(userId);
+    if (!user) return { user: null, profiles: [] };
+    const owned = await ctx.db
+      .query("playerProfiles")
+      .withIndex("by_owner", (q) => q.eq("ownerUserId", userId))
+      .collect();
+    const completed = owned.length
+      ? await ctx.db.query("matches").withIndex("by_status", (q) => q.eq("status", "completed")).collect()
+      : [];
+    const profiles = await Promise.all(
+      owned.map(async (p) => {
+        const recent = completed
+          .filter((m) => m.team1PlayerIds.includes(p._id) || m.team2PlayerIds.includes(p._id))
+          .sort((a, b) => b.dateTime - a.dateTime);
+        return {
+          id: p._id,
+          displayName: p.displayName,
+          username: p.username ?? null,
+          gender: p.gender,
+          handedness: p.handedness,
+          skillLevel: p.skillLevel ?? null,
+          city: p.city ?? null,
+          club: p.clubId ? (await ctx.db.get(p.clubId))?.name ?? null : null,
+          avatarUrl: await avatarUrl(ctx, p.avatarStorageId),
+          ratingSingles: p.ratingSingles ?? START_RATING,
+          ratingDoubles: p.ratingDoubles ?? START_RATING,
+          isDeleted: p.isDeleted ?? false,
+          matchCount: recent.length,
+          recentMatches: await Promise.all(recent.slice(0, 10).map((m) => matchCard(ctx, m, "de"))),
+        };
+      })
+    );
+    return {
+      user: {
+        email: user.email,
+        roles: user.roles,
+        authProvider: user.authProvider,
+        language: user.language ?? null,
+        createdAt: user._creationTime,
+        lastActiveAt: user.lastActiveAt ?? null,
+      },
+      profiles,
+    };
   },
 });
 

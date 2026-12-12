@@ -123,7 +123,7 @@ async function commentCount(ctx: QueryCtx, matchId: Id<"matches">) {
 // A match rendered as a two-row card. sideA = team1, sideB = team2, always —
 // fixed by creation order, never swapped by viewer, so every participant
 // (and every screen) sees the exact same "A vs B" arrangement.
-async function matchCard(ctx: QueryCtx, match: Doc<"matches">, locale: LocaleCode) {
+export async function matchCard(ctx: QueryCtx, match: Doc<"matches">, locale: LocaleCode) {
   const result = await ctx.db.query("matchResults").withIndex("by_match", (q) => q.eq("matchId", match._id)).unique();
   const rawSets = result?.sets ?? [];
   const team1Scores = rawSets.map((s) => s.team1Games);
