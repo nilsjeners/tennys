@@ -24,10 +24,22 @@ Den Deploy Key (Production) in Vercel als `CONVEX_DEPLOY_KEY` hinterlegen. Der B
 
 ## 2. EAS (Production-Build)
 
+Erledigt (12.12.2026): Die Backend-Adressen liegen als EAS-Umgebungsvariablen auf expo.dev, nicht im Repo. `eas.json` wählt sie pro Profil über `environment`:
+
+| Profil | Umgebung | Backend |
+|---|---|---|
+| `production` | production | Prod (`vibrant-bullfrog-303`) |
+| `preview` | preview | Dev (`frugal-kiwi-695`) |
+| `development` | – | lokale `.env.local` über Metro |
+
+Prüfen: `cd apps/native && eas env:list --environment production`.
+
+Build und Over-the-Air-Update immer mit passender Umgebung, sonst landet die lokale `.env.local` (Dev) im Update für Prod-Nutzer:
+
 ```bash
 cd apps/native
-eas env:create --environment production --name EXPO_PUBLIC_CONVEX_URL --value https://<prod>.convex.cloud --visibility plaintext
-eas env:create --environment production --name EXPO_PUBLIC_CONVEX_SITE_URL --value https://<prod>.convex.site --visibility plaintext
+eas build --profile production --platform ios
+eas update --channel production --environment production --message "..."
 ```
 
 In `eas.json` unter `submit.production.ios` die `ascAppId` eintragen (App Store Connect → App → App-Informationen → Apple-ID). Beim ersten `eas submit` legt EAS den App-Store-Connect-API-Key an.
@@ -58,9 +70,17 @@ Ohne diese Variablen erscheint in der App die Erfolgsmeldung, aber es kommt kein
 
 ## 5. OAuth für Produktion
 
-- **Google Cloud Console:** autorisierte Redirect-URI `https://<prod>.convex.site/api/auth/callback/google`.
-- **Apple Developer → Services ID `app.jeners.Tennys.services`:** Domain `<prod>.convex.site`, Return-URL `https://<prod>.convex.site/api/auth/callback/apple`.
-- **Apple Developer → App ID `app.jeners.Tennys`:** Capability „Sign in with Apple“ aktiv (EAS synchronisiert das beim Build).
+Dev-Einträge jeweils stehen lassen, Prod nur ergänzen.
+
+- **Google Cloud Console** → APIs & Dienste → Anmeldedaten → OAuth-Client (Webanwendung) → „Autorisierte Weiterleitungs-URIs“ ergänzen:
+  `https://vibrant-bullfrog-303.convex.site/api/auth/callback/google`
+- **Google Cloud Console** → OAuth-Zustimmungsbildschirm / Zielgruppe: Veröffentlichungsstatus **„In Produktion“**. Im Status „Test“ können sich nur eingetragene Testnutzer anmelden.
+- **Apple Developer** → Identifiers → Services IDs → `app.jeners.Tennys.services` → Sign in with Apple → Configure → ergänzen:
+  - Domain: `vibrant-bullfrog-303.convex.site`
+  - Return URL: `https://vibrant-bullfrog-303.convex.site/api/auth/callback/apple`
+- **Apple Developer → App ID `app.jeners.Tennys`:** Capability „Sign in with Apple“ aktiv (EAS synchronisiert das beim Build). Die iOS-App meldet sich nativ an und braucht die Return URL nicht; Web und Android schon.
+
+Prüfen (ohne Login): Die Anmeldung starten und schauen, ob Google/Apple die Seite anzeigen statt `redirect_uri_mismatch` / „Invalid web redirect url“. Claude kann das per `curl` testen.
 
 ## 6. Push (APNs)
 
