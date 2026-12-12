@@ -8,6 +8,7 @@ Sobald mehrere Leute mitarbeiten: auf GitHub Issues + Projects umziehen.
 - [ ] Doppel-Debüt: Neue Spieler starten fix mit 1000, ohne Kalibrierung wie im Einzel. Gewollt?
 
 ## Als Nächstes
+- [ ] Prüfen: Match-Detail zeigt bei einem Seed-Match für **beide** Spieler:innen einen Wertungsverlust (Lena Weber 3:6 4:6 gegen Sophie F.: −4,4 % und −4,2 %). Anzeige oder Rechnung? `rating.ts`/`matches.ts` und Seed-Werte ansehen.
 - [ ] Nach dem Launch: Profile für andere anlegen (Trainer) + QR-Übernahme, siehe [0007](decisions/0007-kein-profile-anlegen-zum-launch.md).
 - [ ] Web: abgemeldet lassen sich Tab-Routen wie `/profil` direkt öffnen (leere Daten, keine Weiterleitung zu `/welcome`). Auth-Gate im `(tabs)`-Layout prüfen.
 

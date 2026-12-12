@@ -79,6 +79,17 @@ Erhobene Daten — alle **mit Identität verknüpft**, **nicht für Tracking**:
 | Nutzungsdaten → Produktinteraktion (Zeitpunkt der letzten Nutzung) | Analysen |
 | Andere Daten → Andere Datentypen (Geschlecht, Spielhand, Spielstärke, Stadt) | App-Funktionalität |
 
+## Screenshots (6,9"-iPhone, 1320 × 2868)
+
+Erst aufnehmen, wenn das Prod-Deployment nur den Demo-Account enthält (sonst zeigt die Rangliste echte Personen). Ablauf: `apps/native/.env.local` auf Prod-URLs stellen, `pnpm web` starten, dann
+
+```bash
+cd apps/native
+STORE_PW='<Demo-Passwort>' node scripts/store-screenshots.mjs ~/Desktop/tennys-screens review@<deine-domain>
+```
+
+Ergibt Spiele, Rangliste, Profil, Freunde. Danach `.env.local` wieder auf Dev stellen.
+
 ## Altersfreigabe (Fragebogen)
 
 Alle Inhaltskategorien (Gewalt, Sexualität, Drogen, Glücksspiel, Horror, Medizin usw.): **Keine**.
