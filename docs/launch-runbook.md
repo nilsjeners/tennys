@@ -24,10 +24,22 @@ Den Deploy Key (Production) in Vercel als `CONVEX_DEPLOY_KEY` hinterlegen. Der B
 
 ## 2. EAS (Production-Build)
 
+Erledigt (12.12.2026): Die Backend-Adressen liegen als EAS-Umgebungsvariablen auf expo.dev, nicht im Repo. `eas.json` wählt sie pro Profil über `environment`:
+
+| Profil | Umgebung | Backend |
+|---|---|---|
+| `production` | production | Prod (`vibrant-bullfrog-303`) |
+| `preview` | preview | Dev (`frugal-kiwi-695`) |
+| `development` | – | lokale `.env.local` über Metro |
+
+Prüfen: `cd apps/native && eas env:list --environment production`.
+
+Build und Over-the-Air-Update immer mit passender Umgebung, sonst landet die lokale `.env.local` (Dev) im Update für Prod-Nutzer:
+
 ```bash
 cd apps/native
-eas env:create --environment production --name EXPO_PUBLIC_CONVEX_URL --value https://<prod>.convex.cloud --visibility plaintext
-eas env:create --environment production --name EXPO_PUBLIC_CONVEX_SITE_URL --value https://<prod>.convex.site --visibility plaintext
+eas build --profile production --platform ios
+eas update --channel production --environment production --message "..."
 ```
 
 In `eas.json` unter `submit.production.ios` die `ascAppId` eintragen (App Store Connect → App → App-Informationen → Apple-ID). Beim ersten `eas submit` legt EAS den App-Store-Connect-API-Key an.
