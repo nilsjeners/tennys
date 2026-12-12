@@ -2,12 +2,12 @@ import { useRouter } from 'expo-router';
 import { ScrollView, Text, View } from 'react-native';
 
 import { Header } from '@/components/ui/Header';
+import { TERMS_SECTIONS as SECTIONS } from '@repo/backend/convex/lib/locales';
 import { useT } from '@/lib/i18n';
 import { colors, fonts } from '@/theme/tokens';
 
-// Section keys in display order. Copy lives in convex/lib/locales.ts under
-// `legal.terms.<key>.title` / `.body` and is editable in the Convex dashboard.
-const SECTIONS = ['scope', 'usage', 'liability', 'changes', 'contact'] as const;
+// Copy lives in convex/lib/locales.ts under `legal.terms.<key>.title` / `.body`
+// and is editable in the Convex dashboard. Same sections as the web page /agb.
 
 export default function Agb() {
   const router = useRouter();

@@ -8,7 +8,7 @@ const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ weight: ["500", "600"], subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Tennys — Private Beta",
+  title: "Tennys — Deine Tennis-Matches",
   description: "Tracke Deine Matches. Miss Dich mit der Community. Mach Deine Fortschritte sichtbar.",
 };
 

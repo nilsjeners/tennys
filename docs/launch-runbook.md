@@ -1,0 +1,78 @@
+# Launch-Runbook (App Store)
+
+Schritte, die nur mit deinen Konten gehen (Convex, Apple, Google, Resend, Expo). Board: GitHub Project „Tennys – App Store Launch“.
+
+Secrets liegen in `~/Secrets/tennys/` (nicht im Repo-Ordner): `KEYS/AuthKey_48V27N45Z5.p8` (Apple-Schlüssel), `apple-client-secret.mjs` (erzeugt die Client Secrets).
+
+## 1. Convex Production-Deployment
+
+Im Convex-Dashboard das Prod-Deployment öffnen, dann im Ordner `packages/backend`:
+
+```bash
+npx convex env set --prod BETTER_AUTH_SECRET "$(openssl rand -base64 32)"
+npx convex env set --prod GOOGLE_CLIENT_ID ...
+npx convex env set --prod GOOGLE_CLIENT_SECRET ...
+npx convex env set --prod APPLE_CLIENT_ID app.jeners.Tennys.services
+npx convex env set --prod APPLE_CLIENT_SECRET ...        # Abschnitt 3
+npx convex env set --prod APPLE_APP_CLIENT_SECRET ...    # Abschnitt 3
+npx convex env set --prod RESEND_API_KEY ...             # Abschnitt 4
+npx convex env set --prod EMAIL_FROM "Tennys <noreply@DEINE-DOMAIN>"
+npx convex env set --prod MIN_APP_VERSION 1.0.0
+```
+
+Den Deploy Key (Production) in Vercel als `CONVEX_DEPLOY_KEY` hinterlegen. Der Build von `apps/web` deployt dann das Backend mit (`apps/web/vercel.json`).
+
+## 2. EAS (Production-Build)
+
+```bash
+cd apps/native
+eas env:create --environment production --name EXPO_PUBLIC_CONVEX_URL --value https://<prod>.convex.cloud --visibility plaintext
+eas env:create --environment production --name EXPO_PUBLIC_CONVEX_SITE_URL --value https://<prod>.convex.site --visibility plaintext
+```
+
+In `eas.json` unter `submit.production.ios` die `ascAppId` eintragen (App Store Connect → App → App-Informationen → Apple-ID). Beim ersten `eas submit` legt EAS den App-Store-Connect-API-Key an.
+
+## 3. Apple Client Secrets (laufen nach max. 6 Monaten ab!)
+
+**Dev: `APPLE_CLIENT_SECRET` läuft am 10.02.2027 ab** (danach kein Sign in with Apple im Web), `APPLE_APP_CLIENT_SECRET` am 10.06.2027 (danach kein Token-Widerruf beim Konto löschen). Kalender-Erinnerung ~2 Wochen vorher setzen.
+
+Einmalig: `cd ~/Secrets/tennys && npm i jose`.
+
+```bash
+cd ~/Secrets/tennys
+# Web-Flow (Services ID) → APPLE_CLIENT_SECRET
+node apple-client-secret.mjs A6HZA96Q8F 48V27N45Z5 app.jeners.Tennys.services KEYS/AuthKey_48V27N45Z5.p8
+# Native Flow (Bundle-ID) → APPLE_APP_CLIENT_SECRET, für den Token-Widerruf beim Konto löschen
+node apple-client-secret.mjs A6HZA96Q8F 48V27N45Z5 app.jeners.Tennys KEYS/AuthKey_48V27N45Z5.p8
+```
+
+Beide Werte per `npx convex env set` (Dev ohne `--prod`, Prod mit) setzen. Neues Ablaufdatum hier eintragen.
+
+## 4. Resend (Passwort-Reset-Mails)
+
+1. Konto bei resend.com, Absender-Domain hinzufügen und DNS-Einträge (SPF/DKIM) setzen.
+2. API-Key erzeugen, `RESEND_API_KEY` und `EMAIL_FROM` setzen (Abschnitt 1, für Dev ohne `--prod`).
+3. Test: In der App „Passwort vergessen?“ → Mail kommt → Link öffnet die App → neues Passwort.
+
+Ohne diese Variablen erscheint in der App die Erfolgsmeldung, aber es kommt keine Mail.
+
+## 5. OAuth für Produktion
+
+- **Google Cloud Console:** autorisierte Redirect-URI `https://<prod>.convex.site/api/auth/callback/google`.
+- **Apple Developer → Services ID `app.jeners.Tennys.services`:** Domain `<prod>.convex.site`, Return-URL `https://<prod>.convex.site/api/auth/callback/apple`.
+- **Apple Developer → App ID `app.jeners.Tennys`:** Capability „Sign in with Apple“ aktiv (EAS synchronisiert das beim Build).
+
+## 6. Push (APNs)
+
+`eas credentials` → iOS → Push Notifications: APNs-Key anlegen lassen oder `AuthKey_48V27N45Z5.p8` verwenden, falls er für APNs freigeschaltet ist. Danach auf einem TestFlight-Build testen: Freundschaftsanfrage von einem zweiten Konto → Push kommt an.
+
+## 7. Admin
+
+Dein Admin-Konto braucht im Prod-Deployment die Rolle `admin` und ein Passwort-Login für den Web-Admin:
+
+```bash
+cd packages/backend
+npx convex run --prod users:setAdmin '{"email":"DEINE-MAIL","admin":true}'
+```
+
+ Push in der App erlauben, damit Meldungen ankommen (Apple erwartet eine Reaktion innerhalb von 24 Stunden).

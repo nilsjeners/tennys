@@ -3,6 +3,7 @@ import { mutation, query, internalQuery, internalMutation, internalAction, type 
 import { api, internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { currentProfile } from "./users";
+import { hiddenProfileIds, isBlockedBetweenUsers } from "./moderation";
 import { avatarUrl } from "./lib/avatar";
 import { DEFAULT_LOCALE, LOCALES, interpolate } from "./lib/locales";
 
@@ -27,6 +28,7 @@ export async function pushNotification(
   }
 ) {
   if (args.recipientUserId === args.actorUserId) return;
+  if (await isBlockedBetweenUsers(ctx, args.recipientUserId, args.actorUserId)) return;
   await ctx.db.insert("notifications", {
     recipientUserId: args.recipientUserId,
     type: args.type,
@@ -151,6 +153,7 @@ export const list = query({
   handler: async (ctx) => {
     const me = await currentProfile(ctx);
     if (!me) return [];
+    const hidden = await hiddenProfileIds(ctx, me);
     const rows = (
       await ctx.db
         .query("notifications")
@@ -160,7 +163,7 @@ export const list = query({
       .sort((a, b) => b._creationTime - a._creationTime)
       .slice(0, 50);
 
-    return Promise.all(
+    const out = await Promise.all(
       rows.map(async (n) => {
         // null = no profile behind the actor; the client renders a translated
         // "someone" rather than a German string baked in here.
@@ -172,6 +175,7 @@ export const list = query({
             .query("playerProfiles")
             .withIndex("by_owner", (q) => q.eq("ownerUserId", n.payload.fromUserId!))
             .unique();
+          if (profile && hidden.has(profile._id)) return null; // blocked either way
           if (profile) {
             actorName = profile.displayName;
             actorInitials = initials(profile.displayName);
@@ -202,6 +206,7 @@ export const list = query({
         };
       })
     );
+    return out.filter((n) => n !== null);
   },
 });
 

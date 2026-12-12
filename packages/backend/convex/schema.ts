@@ -219,6 +219,31 @@ export default defineSchema({
     value: v.string(),
   }).index("by_locale", ["locale"]),
 
+  // User-level block of a profile (App Store Guideline 1.2). Applies in both
+  // directions: no connections, comments or notifications between the two.
+  // Shared matches and rankings stay untouched (matches are immutable).
+  blocks: defineTable({
+    blockerUserId: v.id("users"),
+    blockedProfileId: v.id("playerProfiles"),
+  })
+    .index("by_blocker", ["blockerUserId"])
+    .index("by_blocked", ["blockedProfileId"]),
+
+  // Reports of user content, handled in the web admin. `snapshot` keeps the
+  // reported text/name because the target may change or be deleted later.
+  // reason "blocked" = auto-report created by a block (Apple wants to hear about it).
+  reports: defineTable({
+    reporterUserId: v.id("users"),
+    targetType: v.union(v.literal("comment"), v.literal("profile")),
+    commentId: v.optional(v.id("comments")),
+    profileId: v.optional(v.id("playerProfiles")), // reported profile, or comment author's (if any)
+    reason: v.union(v.literal("spam"), v.literal("abuse"), v.literal("inappropriate"), v.literal("blocked")),
+    snapshot: v.string(),
+    status: v.union(v.literal("open"), v.literal("resolved")),
+    resolution: v.optional(v.string()),
+    resolvedAt: v.optional(v.number()),
+  }).index("by_status", ["status"]),
+
   // Expo push token per user. One active token per user for MVP — a fresh
   // registerPushToken call replaces any prior row (reinstall/new device).
   pushTokens: defineTable({
