@@ -31,7 +31,7 @@ Run from repo root:
 - `pnpm start` / `pnpm web` / `pnpm ios` / `pnpm android` — Expo
 - `pnpm lint` / `pnpm typecheck` / `pnpm build` — all packages via Turborepo (`--filter=@repo/web` for one)
 - `node packages/backend/convex/lib/rating.test.mjs` — rating self-check
-- `npx convex run seed:run '{"email":"you@example.com"}'` (in `packages/backend/`) — demo data for one user
+- `npx convex run seed:run '{"email":"you@example.com"}'` (in `packages/backend/`) — demo data for one user; needs an account with a profile and no matches yet, never recomputes existing data
 
 Env: copy each `.env.example` to `.env.local` in `packages/backend`, `apps/native`, `apps/web`. All point at the same Convex deployment; keep them in sync.
 

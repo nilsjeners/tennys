@@ -12,7 +12,7 @@ Schritte im Detail: [launch-runbook.md](launch-runbook.md), Texte: [app-store-co
 - [x] Startwert: Einzel und Doppel mit 1000, ohne Kalibrierung ([0008](decisions/0008-startwert-1000-ohne-kalibrierung.md))
 - [x] Kommentare nur am Match, keine Posts zum Launch ([0009](decisions/0009-kommentare-am-match.md))
 - [x] Auth-Gate im Tab-Layout
-- [ ] Dev-Daten neu einspielen (`seed:run`), alte Ratings sind mit der neuen Formel ungültig. 10 min
+- [ ] Frische Dev-Testdaten: neues Testkonto mit Profil anlegen, dann `seed:run` mit dessen E-Mail. Seed rechnet bestehende Daten nicht neu und tut nichts, wenn das Konto schon Matches hat. Alte Dev-Ratings bleiben mit der alten Formel. 10 min
 
 **B. Konten & Infrastruktur**
 - [ ] Convex Prod: Env-Variablen, Deploy Key in Vercel, Landing Page live (Runbook 1). 1 h
