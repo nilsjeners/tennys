@@ -17,9 +17,10 @@ Schritte im Detail: [launch-runbook.md](launch-runbook.md), Texte: [app-store-co
 **B. Konten & Infrastruktur**
 - [x] Landing Page und Rechtstexte live (`tennys.vercel.app`: Start, Datenschutz, Kontakt, AGB, Impressum)
 - [x] Prod-Deployment `vibrant-bullfrog-303` angelegt, EAS-Umgebungen production/preview gesetzt (PR #15)
-- [ ] Convex Prod: Env-Variablen setzen und prüfen (`npx convex env list --prod`), Deploy Key in Vercel (Runbook 1). 45 min
+- [x] Convex Prod: alle Env-Variablen gesetzt außer `MIN_APP_VERSION` (optional, ohne Wert kein Zwangs-Update) (geprüft 2026-12-12)
+- [ ] Deploy Key (Production) in Vercel als `CONVEX_DEPLOY_KEY` (Runbook 1). 10 min
 - [ ] Resend: Domain + SPF/DKIM, Mail-Test (Runbook 4). 1 h + bis 24 h DNS
-- [ ] Apple Client Secrets für Prod erzeugen, Ablauf in Kalender (Runbook 3). 20 min
+- [ ] Apple Client Secrets: in Prod gesetzt. Ablaufdatum der Prod-Werte im Runbook (Abschnitt 3) und im Kalender eintragen. 5 min
 - [ ] OAuth-Redirects Google/Apple auf Prod (Runbook 5). 45 min
 - [ ] App in App Store Connect anlegen, `ascAppId` in `eas.json` (Runbook 2). 20 min
 - [ ] APNs-Key via `eas credentials` (Runbook 6). 30 min
