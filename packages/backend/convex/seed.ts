@@ -6,9 +6,9 @@ import { seasonForDate } from "./lib/tennis";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-// No preset ratings: opponents have no snapshots, so their first match is a
-// debut (rating derived from the opponent, docs/rating.md). A preset value would
-// only show up as a misleading "before" (a winning debutant losing points).
+// No preset ratings: opponents start at 1000 like every new player
+// (docs/rating.md §2). A preset value would only show up as a misleading
+// "before" (a winning newcomer losing points).
 type Opp = { name: string; username: string; skill: "beginner" | "intermediate" | "pro"; city: string };
 
 const OPPONENTS: Opp[] = [

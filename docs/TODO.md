@@ -12,14 +12,16 @@ Schritte im Detail: [launch-runbook.md](launch-runbook.md), Texte: [app-store-co
 - [x] Startwert: Einzel und Doppel mit 1000, ohne Kalibrierung ([0008](decisions/0008-startwert-1000-ohne-kalibrierung.md))
 - [x] Kommentare nur am Match, keine Posts zum Launch ([0009](decisions/0009-kommentare-am-match.md))
 - [x] Auth-Gate im Tab-Layout
-- [ ] Dev-Daten neu einspielen (`seed:run`), alte Ratings sind mit der neuen Formel ungültig. 10 min
+- [ ] Frische Dev-Testdaten: neues Testkonto mit Profil anlegen, dann `seed:run` mit dessen E-Mail. Seed rechnet bestehende Daten nicht neu und tut nichts, wenn das Konto schon Matches hat. Alte Dev-Ratings bleiben mit der alten Formel. 10 min
 
 **B. Konten & Infrastruktur**
-- [ ] Convex Prod: Env-Variablen, Deploy Key in Vercel, Landing Page live (Runbook 1). 1 h
+- [x] Landing Page und Rechtstexte live (`tennys.vercel.app`: Start, Datenschutz, Kontakt, AGB, Impressum)
+- [x] Prod-Deployment `vibrant-bullfrog-303` angelegt, EAS-Umgebungen production/preview gesetzt (PR #15)
+- [ ] Convex Prod: Env-Variablen setzen und prüfen (`npx convex env list --prod`), Deploy Key in Vercel (Runbook 1). 45 min
 - [ ] Resend: Domain + SPF/DKIM, Mail-Test (Runbook 4). 1 h + bis 24 h DNS
 - [ ] Apple Client Secrets für Prod erzeugen, Ablauf in Kalender (Runbook 3). 20 min
 - [ ] OAuth-Redirects Google/Apple auf Prod (Runbook 5). 45 min
-- [ ] App in App Store Connect anlegen, `ascAppId` in `eas.json`, EAS-Env (Runbook 2). 30 min
+- [ ] App in App Store Connect anlegen, `ascAppId` in `eas.json` (Runbook 2). 20 min
 - [ ] APNs-Key via `eas credentials` (Runbook 6). 30 min
 - [ ] Admin-Rolle in Prod (Runbook 7). 10 min
 
