@@ -21,10 +21,10 @@ import { StrengthChart } from '@/components/ui/StrengthChart';
 import { useToast } from '@/components/ui/Toast';
 import { WinLossBar } from '@/components/ui/WinLossBar';
 import { avatarColors, firstName, formatPctDelta, formatPoints, matchDateLabel } from '@/lib/format';
-import { useI18n, type LocaleCode } from '@/lib/i18n';
+import { useI18n, useT, type LocaleCode } from '@/lib/i18n';
 import { colors, fonts, radii } from '@/theme/tokens';
 
-type ApiPlayer = { profileId: string; name: string; initials: string; avatarUrl: string | null; isMe: boolean; delta: number; before: number; pctDelta: number; current: number };
+type ApiPlayer = { profileId: string; name: string; initials: string; avatarUrl: string | null; isMe: boolean; delta: number; before: number; pctDelta: number; current: number; debutRating: number | null };
 type ApiSide = { players: ApiPlayer[]; name: string; scores: number[]; won: boolean };
 
 export default function MatchDetail() {
@@ -325,7 +325,7 @@ function PlayerRow({ p, locale, onOpen }: { p: ApiPlayer; locale: LocaleCode; on
         <Text numberOfLines={1} style={{ fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.ink }}>{p.name}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 }}>
           <ScoreText size={22}>{formatPoints(p.current)}</ScoreText>
-          <PctChip pct={p.pctDelta} locale={locale} />
+          {p.debutRating !== null ? <DebutChip rating={p.debutRating} /> : <PctChip pct={p.pctDelta} locale={locale} />}
         </View>
       </View>
     </Pressable>
@@ -356,6 +356,16 @@ function TeamRow({ side, locale, onOpenTeam }: { side: ApiSide; locale: LocaleCo
         </View>
       </View>
     </Pressable>
+  );
+}
+
+// First singles match: entry rating from calibration (docs/rating.md §2), not a change.
+function DebutChip({ rating }: { rating: number }) {
+  const t = useT();
+  return (
+    <View style={{ backgroundColor: '#F1EFEA', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999 }}>
+      <ScoreText size={13} color={colors.inkSecondary}>{`${t('match.debut')} ${formatPoints(rating)}`}</ScoreText>
+    </View>
   );
 }
 

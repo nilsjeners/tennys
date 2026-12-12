@@ -101,7 +101,7 @@ Neue Spieler zählen im Doppel einfach mit 1000. Eine Debüt-Kalibrierung wie im
 ## Was das System drumherum tut
 
 - **Snapshot:** Jedes Match schreibt pro Spieler einen `strengthSnapshot` (vorher, nachher, Delta). Daraus entstehen Verlauf und Statistik.
-- **Anzeige:** Die App zeigt die Änderung als Prozent (`pctDelta` = Delta / vorher, 1 Nachkommastelle).
+- **Anzeige:** Die App zeigt die Änderung als Prozent (`pctDelta` = Delta / vorher, 1 Nachkommastelle). Ausnahme Einzel-Debüt: Dort zeigt das Match-Detail „Einstieg 1083“ (Wert nach dem Match), weil der Wert kalibriert und nicht von 1000 aus verändert wird.
 - **Löschen:** Das letzte Match setzt alle Beteiligten auf den vorherigen Snapshot zurück, ohne Vorgänger auf 1000. Siehe [Entscheidung 0003](decisions/0003-matches-unveraenderlich.md).
 - **Rundung und Floor:** Weil jeder einzeln gerundet wird, kann die Summe um ±1 abweichen. Wer unter 100 fallen würde, bleibt bei 100. Dabei entstehen ebenfalls Punkte.
 

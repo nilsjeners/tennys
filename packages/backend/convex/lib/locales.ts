@@ -304,6 +304,7 @@ const de = {
   // ── match detail ──────────────────────────────────────────────────────────
   "match.title": "Spiel",
   "match.stats": "Statistik",
+  "match.debut": "Einstieg",
   "match.strengthLast10": "Stärkeverlauf · letzte 30 Tage",
   "match.balanceNormalized": "Bilanz · auf 100 % normiert",
   "match.comments": "Kommentare",
@@ -678,6 +679,7 @@ const en: Record<TranslationKey, string> = {
   // ── match detail ──────────────────────────────────────────────────────────
   "match.title": "Match",
   "match.stats": "Stats",
+  "match.debut": "Entry",
   "match.strengthLast10": "Rating history · last 30 days",
   "match.balanceNormalized": "Record · normalised to 100 %",
   "match.comments": "Comments",
