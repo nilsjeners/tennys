@@ -34,7 +34,7 @@ In `eas.json` unter `submit.production.ios` die `ascAppId` eintragen (App Store 
 
 ## 3. Apple Client Secrets (laufen nach max. 6 Monaten ab!)
 
-**Dev-Secret läuft am 10.02.2027 ab.** Danach geht Sign in with Apple im Web nicht mehr. Kalender-Erinnerung ~2 Wochen vorher setzen.
+**Dev: `APPLE_CLIENT_SECRET` läuft am 10.02.2027 ab** (danach kein Sign in with Apple im Web), `APPLE_APP_CLIENT_SECRET` am 10.06.2027 (danach kein Token-Widerruf beim Konto löschen). Kalender-Erinnerung ~2 Wochen vorher setzen.
 
 Einmalig: `cd ~/Secrets/tennys && npm i jose`.
 
