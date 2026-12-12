@@ -20,4 +20,4 @@ jobs:
       - run: pnpm --filter @repo/web exec next typegen
       - run: pnpm typecheck
       - run: node packages/backend/convex/lib/rating.test.mjs
-      # ponytail: lint not in CI yet, the native app has ~230 pre-existing ESLint errors (docs/TODO.md)
+      - run: pnpm lint

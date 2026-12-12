@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AdminPage() {
-  return <AdminApp />;
+// ?token=… comes from the password reset email (Better Auth redirect).
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ token?: string; error?: string }> }) {
+  const { token, error } = await searchParams;
+  return <AdminApp resetToken={token} resetError={error} />;
 }

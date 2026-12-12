@@ -127,8 +127,9 @@ export default function Einstellungen() {
         <GroupLabel>{t('settings.groupAccount')}</GroupLabel>
         <Group>
           <Row icon="user" label={t('settings.editProfile')} chevron onPress={() => router.push('/(tabs)/profil/edit')} />
-          <Row icon="mail" label={t('settings.email')} value={me?.email ?? '…'} last={!hasPassword} />
-          {hasPassword ? <Row icon="lock" label={t('settings.changePassword')} chevron onPress={() => router.push('/(tabs)/profil/passwort')} last /> : null}
+          <Row icon="mail" label={t('settings.email')} value={me?.email ?? '…'} />
+          {hasPassword ? <Row icon="lock" label={t('settings.changePassword')} chevron onPress={() => router.push('/(tabs)/profil/passwort')} /> : null}
+          <Row icon="slash" label={t('moderation.blockedList')} chevron onPress={() => router.push('/(tabs)/profil/blockiert')} last />
         </Group>
 
         <GroupLabel>{t('settings.groupNotifications')}</GroupLabel>
