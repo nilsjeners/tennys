@@ -245,3 +245,22 @@ body {
   color: #b0301a;
   font-size: 14px;
 }
+
+/* ---------- admin reports ---------- */
+
+.admin { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+.admin-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+.admin-head h1 { margin: 0; font-size: 44px; color: var(--court-green); }
+.link { border: 0; background: none; font: inherit; color: var(--court-green-light); font-weight: 600; cursor: pointer; }
+.muted { color: var(--ink-muted); font-size: 13px; }
+.report { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; }
+.report-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.tag { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--screen); }
+.report-body { margin: 0 0 14px; font-size: 15px; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.report-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.report-actions button {
+  padding: 9px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  background: var(--white); font: inherit; font-size: 14px; font-weight: 600; color: #b0301a; cursor: pointer;
+}
+.report-actions button.quiet { color: var(--ink-secondary); }

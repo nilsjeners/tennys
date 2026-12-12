@@ -3,8 +3,10 @@ import { useRouter } from 'expo-router';
 import { useMutation, useQuery } from 'convex/react';
 import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
+import * as WebBrowser from 'expo-web-browser';
 
 import { api } from '@repo/backend/convex/_generated/api';
 import { authClient } from '@/lib/auth-client';
@@ -18,6 +20,8 @@ import { colors, fonts, radii } from '@/theme/tokens';
 
 type Icon = React.ComponentProps<typeof Feather>['name'];
 
+const SUPPORT_URL = 'https://tennys.vercel.app/kontakt';
+
 export default function Einstellungen() {
   const router = useRouter();
   const toast = useToast();
@@ -29,6 +33,11 @@ export default function Einstellungen() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [languageSheet, setLanguageSheet] = useState(false);
+  // "Passwort ändern" only for accounts with an email/password login.
+  const [hasPassword, setHasPassword] = useState(false);
+  useEffect(() => {
+    authClient.listAccounts().then(({ data }) => setHasPassword(!!data?.some((a) => a.providerId === 'credential')), () => {});
+  }, []);
 
   // Reflect the real OS permission state, not an assumed default.
   // expo-notifications is dynamically imported: on web/SSR (Device.isDevice
@@ -71,12 +80,23 @@ export default function Einstellungen() {
     router.replace('/(auth)/welcome');
   };
 
-  // GDPR deletion: double-opt-in modal → anonymize profile + drop app user.
+  // GDPR deletion: double-opt-in modal → anonymize profile, delete app user and
+  // login identity. With a linked Apple ID on iOS, Apple asks once more so the
+  // backend gets a fresh code to revoke the Apple token (Guideline 5.1.1(v)).
   const onDeleteConfirmed = async () => {
     setDeleting(true);
     try {
-      await deleteAccount({});
-      await authClient.signOut();
+      let appleAuthorizationCode: string | undefined;
+      if (Platform.OS === 'ios') {
+        const { data: accounts } = await authClient.listAccounts();
+        if (accounts?.some((a) => a.providerId === 'apple')) {
+          const cred = await AppleAuthentication.signInAsync();
+          appleAuthorizationCode = cred.authorizationCode ?? undefined;
+        }
+      }
+      await deleteAccount({ appleAuthorizationCode });
+      // sessions are already gone server-side; this only clears the local copy
+      await authClient.signOut().catch(() => {});
       router.replace('/(auth)/welcome');
     } catch {
       setDeleting(false);
@@ -108,7 +128,8 @@ export default function Einstellungen() {
         <Group>
           <Row icon="user" label={t('settings.editProfile')} chevron onPress={() => router.push('/(tabs)/profil/edit')} />
           <Row icon="mail" label={t('settings.email')} value={me?.email ?? '…'} />
-          <Row icon="lock" label={t('settings.changePassword')} chevron last />
+          {hasPassword ? <Row icon="lock" label={t('settings.changePassword')} chevron onPress={() => router.push('/(tabs)/profil/passwort')} /> : null}
+          <Row icon="slash" label={t('moderation.blockedList')} chevron onPress={() => router.push('/(tabs)/profil/blockiert')} last />
         </Group>
 
         <GroupLabel>{t('settings.groupNotifications')}</GroupLabel>
@@ -125,7 +146,7 @@ export default function Einstellungen() {
         <Group>
           <Row icon="file-text" label={t('settings.terms')} chevron onPress={() => router.push('/legal/agb')} />
           <Row icon="shield" label={t('settings.privacy')} chevron onPress={() => router.push('/legal/datenschutz')} />
-          <Row icon="help-circle" label={t('settings.help')} chevron last />
+          <Row icon="help-circle" label={t('settings.help')} chevron onPress={() => WebBrowser.openBrowserAsync(SUPPORT_URL)} last />
         </Group>
 
         {/* danger zone (bottom, red) */}

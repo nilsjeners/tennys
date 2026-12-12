@@ -25,6 +25,7 @@ const KNOWN_CODES = new Set([
   'USER_NOT_FOUND',
   'EMAIL_NOT_VERIFIED',
   'FAILED_TO_CREATE_USER',
+  'INVALID_TOKEN',
 ]);
 
 function isNetworkFailure(error: unknown): boolean {

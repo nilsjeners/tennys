@@ -5,6 +5,7 @@ import { currentProfile } from "./users";
 import { setsWonByTeam1, windowLast30Days } from "./lib/tennis";
 import { START_RATING } from "./lib/rating";
 import { avatarUrl } from "./lib/avatar";
+import { hiddenProfileIds } from "./moderation";
 import { buildActivityAndSets, type ActivityMatch } from "./lib/activity";
 
 type Discipline = "singles" | "doubles";
@@ -182,6 +183,7 @@ export const challenge = mutation({
     const me = await currentProfile(ctx);
     if (!me) throw new Error("Nicht angemeldet.");
     if (me.profile._id === args.profileId) throw new Error("Du kannst dich nicht selbst herausfordern.");
+    if ((await hiddenProfileIds(ctx, me)).has(args.profileId)) throw new Error("Spieler nicht gefunden.");
 
     const existing = (await ctx.db
       .query("connections")
