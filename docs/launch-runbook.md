@@ -70,9 +70,17 @@ Ohne diese Variablen erscheint in der App die Erfolgsmeldung, aber es kommt kein
 
 ## 5. OAuth für Produktion
 
-- **Google Cloud Console:** autorisierte Redirect-URI `https://<prod>.convex.site/api/auth/callback/google`.
-- **Apple Developer → Services ID `app.jeners.Tennys.services`:** Domain `<prod>.convex.site`, Return-URL `https://<prod>.convex.site/api/auth/callback/apple`.
-- **Apple Developer → App ID `app.jeners.Tennys`:** Capability „Sign in with Apple“ aktiv (EAS synchronisiert das beim Build).
+Dev-Einträge jeweils stehen lassen, Prod nur ergänzen.
+
+- **Google Cloud Console** → APIs & Dienste → Anmeldedaten → OAuth-Client (Webanwendung) → „Autorisierte Weiterleitungs-URIs“ ergänzen:
+  `https://vibrant-bullfrog-303.convex.site/api/auth/callback/google`
+- **Google Cloud Console** → OAuth-Zustimmungsbildschirm / Zielgruppe: Veröffentlichungsstatus **„In Produktion“**. Im Status „Test“ können sich nur eingetragene Testnutzer anmelden.
+- **Apple Developer** → Identifiers → Services IDs → `app.jeners.Tennys.services` → Sign in with Apple → Configure → ergänzen:
+  - Domain: `vibrant-bullfrog-303.convex.site`
+  - Return URL: `https://vibrant-bullfrog-303.convex.site/api/auth/callback/apple`
+- **Apple Developer → App ID `app.jeners.Tennys`:** Capability „Sign in with Apple“ aktiv (EAS synchronisiert das beim Build). Die iOS-App meldet sich nativ an und braucht die Return URL nicht; Web und Android schon.
+
+Prüfen (ohne Login): Die Anmeldung starten und schauen, ob Google/Apple die Seite anzeigen statt `redirect_uri_mismatch` / „Invalid web redirect url“. Claude kann das per `curl` testen.
 
 ## 6. Push (APNs)
 
